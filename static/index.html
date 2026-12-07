@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拾景 · 照片空间工作室</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/static/style.css">
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script></head>
+<body><header><div class="brand"><i aria-hidden="true"></i>拾景</div><span class="rule"></span><span>照片空间工作室</span></header>
+<main><div class="heading"><div><h1 id="title">从一张照片开始</h1><p id="lead">选出一个值得留下的物件，把它和原来的场景一起做成 3D。</p></div>
+<nav aria-label="制作进度"><span class="current">导入</span><b>›</b><span>选物</span><b>›</b><span>场景</span></nav></div>
+<div class="layout"><section class="stage" aria-label="照片与三维预览">
+<div id="photoFrame"><div id="imageWrap"><img id="photo" src="/sample" alt="桌面上的一杯咖啡"><canvas id="overlay"></canvas></div></div>
+<div id="viewer" hidden></div><div class="caption"><span id="caption">示例照片 · 咖啡与木桌</span><span id="dims">600 × 400</span></div></section>
+<aside>
+<section id="upload"><h2>导入照片</h2><p>选择一张物件轮廓清楚的照片。物件四周留些背景，方便拿开后补出原处。</p>
+<label for="recognition">推荐物件</label><select id="recognition"><option value="openai">OpenAI · 发送照片，识别并描述物件</option><option value="local">本地 · 识别常见物件</option></select>
+<button id="choose" class="primary">选择照片 <span>↗</span></button><input id="file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+<small>JPG / PNG / WebP · 最大 12 MB</small><div class="divider"></div><button class="plain" id="example">用这张咖啡照试试 <span>→</span></button></section>
+<section id="select" hidden><h2>选择独立物件</h2><div id="options" role="group" aria-label="推荐物件"></div>
+<button id="draw" class="plain">在照片上重新框选</button>
+<div class="brushes"><button id="erase" class="plain">擦除误选</button><button id="add" class="plain">补入轮廓</button></div>
+<label for="desc">物件描述</label><textarea id="desc" rows="2" maxlength="300"></textarea>
+<label for="mode">生成方式</label><select id="mode"><option value="atlas_cube">Atlas 场景 + 占位立方体</option><option value="premium">Atlas 场景 + Rodin 物件</option><option value="local">本地 · 原照可见范围</option><option value="cloud">fal · 全景与近景网格</option></select>
+<p id="modeNote" class="note"></p><button id="generate" class="primary">生成 3D 场景 <span>→</span></button>
+<button class="plain reset">换一张照片</button></section>
+<section id="result" hidden><h2 id="objectName">场景已生成</h2><p id="resultDesc"></p>
+<div id="replacement" hidden><button class="primary" id="replaceCube">用 Rodin 替换立方体</button><small>复用当前世界，仅 Rodin 物件生成计费。</small></div>
+<div class="divider"></div><button class="primary" id="lift">移开物件 <span>↑</span></button>
+<label class="check"><input id="showObject" type="checkbox" checked> 显示独立物件</label>
+<button id="front" class="plain">回到拍摄视角</button>
+<div class="divider"></div><a id="download" download="memory-scene.glb" class="download">下载完整场景 .glb <span>↓</span></a>
+<a id="objectDownload" download="memory-object.glb" class="plain">仅下载物件模型</a><button id="back" class="plain">返回选择物件</button><button class="plain reset">换一张照片</button></section>
+<p id="status" role="status" aria-live="polite"></p></aside></div>
+</main><script type="module" src="/static/app.js"></script></body></html>

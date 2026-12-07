@@ -1,0 +1,12 @@
+.git
+.env
+.env.*
+.runtime
+.venv
+node_modules
+models
+projects
+exports
+__pycache__
+*.log
+test_*.py

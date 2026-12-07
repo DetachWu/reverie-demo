@@ -1,0 +1,19 @@
+{
+  "id": "071b2fb3-b991-4b10-af16-96b2a4abe1f7",
+  "title": "Abstract Mountain Lake Sunset",
+  "description": "The scene is a dreamlike, realistic landscape, characterized by soft, ethereal lighting and an abstract quality that blurs the line between the tangible and the imaginative. The overall tone is serene and contemplative, evoking a sense of wonder and otherworldliness. A vast lake, reflecting the vibrant hues of a sunset sky, stretches across the central expanse of the scene, its surface a mirror to the heavens. Around the lake, a dense forest of evergreen trees rises, their dark forms silhouetted against the colorful horizon. Towering, jagged mountains form a majestic backdrop, their peaks catching the last rays of sunlight, creating a dramatic contrast with the deepening twilight. The foreground features a gentle slope covered in tall grasses and wildflowers, with a winding path leading deeper into the forested area. Two bright, star-like celestial bodies are prominent in the sky, their light reflecting on the tranquil water below, enhancing the abstract nature of the environment. The ",
+  "author": "Davi Perim Bressamini",
+  "kind": "marble",
+  "source": "https://marble.worldlabs.ai/world/071b2fb3-b991-4b10-af16-96b2a4abe1f7",
+  "created": "2026-08-06T14:53:16+00:00",
+  "imported": "2026-11-30T08:23:37.882639+00:00",
+  "category": "Marble examples",
+  "image": "/api/studio/imports/marble/071b2fb3-b991-4b10-af16-96b2a4abe1f7/cover.jpg",
+  "environment": "/api/studio/imports/marble/071b2fb3-b991-4b10-af16-96b2a4abe1f7/environment.spz",
+  "original_prompt": "The scene is a dreamlike, realistic landscape, characterized by soft, ethereal lighting and an abstract quality that blurs the line between the tangible and the imaginative. The overall tone is serene and contemplative, evoking a sense of wonder and otherworldliness. A vast lake, reflecting the vibrant hues of a sunset sky, stretches across the central expanse of the scene, its surface a mirror to the heavens. Around the lake, a dense forest of evergreen trees rises, their dark forms silhouetted against the colorful horizon. Towering, jagged mountains form a majestic backdrop, their peaks catching the last rays of sunlight, creating a dramatic contrast with the deepening twilight. The foreground features a gentle slope covered in tall grasses and wildflowers, with a winding path leading deeper into the forested area. Two bright, star-like celestial bodies are prominent in the sky, their light reflecting on the tranquil water below, enhancing the abstract nature of the environment. The world is becoming more abstract, and this scene exemplifies that shift. The path continues its winding trajectory around the lake, disappearing into the dense foliage on the far side, inviting further exploration. The mountain range extends beyond the visible frame, suggesting a vast, untamed wilderness surrounding the tranquil waters. Clusters of wildflowers, predominantly purple, dot the grassy areas along the path, adding touches of color to the verdant landscape. The trees on the opposite shore are equally dense, creating an unbroken line of dark green against the distant mountains. ",
+  "source_assets": {
+    "image": "https://cdn.marble.worldlabs.ai/071b2fb3-b991-4b10-af16-96b2a4abe1f7/7912e7ce_image_prompt_sanitized.png",
+    "environment": "https://cdn.marble.worldlabs.ai/071b2fb3-b991-4b10-af16-96b2a4abe1f7/fb964193-2c78-40a2-b060-deabdf7848ba_ceramic_150k.spz"
+  },
+  "attribution": "Imported public example. Original creation remains credited to its Marble author."
+}

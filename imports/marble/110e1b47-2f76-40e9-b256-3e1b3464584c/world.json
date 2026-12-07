@@ -1,0 +1,19 @@
+{
+  "id": "110e1b47-2f76-40e9-b256-3e1b3464584c",
+  "title": "Coastal Village Mountain Paradise",
+  "description": "The scene is a vibrant, cartoon-style coastal village nestled among majestic mountains, exuding a cheerful and idyllic atmosphere. The overall tone is one of peaceful serenity, with clear blue waters and lush greenery creating a picturesque setting. Towering, snow-capped mountains dominate the backdrop, their rugged peaks contrasting with the smooth, cascading waterfalls that tumble into a verdant forest. A winding river, fed by the waterfalls, flows through the forest and empties into the turquoise bay. Numerous small, colorful houses with red and blue roofs are clustered along the coastline, suggesting a close-knit community. Several wooden docks extend into the calm waters, where small boats are moored, hinting at a bustling, yet relaxed, maritime life. A prominent red and white lighthouse stands on a small island, guiding ships into the harbor. Sandy beaches, dotted with palm trees and sun umbrellas, invite relaxation and leisure. The sparkling sea is dotted with various boats, inc",
+  "author": "mz elecom",
+  "kind": "marble",
+  "source": "https://marble.worldlabs.ai/world/110e1b47-2f76-40e9-b256-3e1b3464584c",
+  "created": "2026-05-28T02:30:38+00:00",
+  "imported": "2026-11-30T08:23:51.416926+00:00",
+  "category": "Marble examples",
+  "image": "/api/studio/imports/marble/110e1b47-2f76-40e9-b256-3e1b3464584c/cover.jpg",
+  "environment": "/api/studio/imports/marble/110e1b47-2f76-40e9-b256-3e1b3464584c/environment.spz",
+  "original_prompt": "The scene is a vibrant, cartoon-style coastal village nestled among majestic mountains, exuding a cheerful and idyllic atmosphere. The overall tone is one of peaceful serenity, with clear blue waters and lush greenery creating a picturesque setting. Towering, snow-capped mountains dominate the backdrop, their rugged peaks contrasting with the smooth, cascading waterfalls that tumble into a verdant forest. A winding river, fed by the waterfalls, flows through the forest and empties into the turquoise bay. Numerous small, colorful houses with red and blue roofs are clustered along the coastline, suggesting a close-knit community. Several wooden docks extend into the calm waters, where small boats are moored, hinting at a bustling, yet relaxed, maritime life. A prominent red and white lighthouse stands on a small island, guiding ships into the harbor. Sandy beaches, dotted with palm trees and sun umbrellas, invite relaxation and leisure. The sparkling sea is dotted with various boats, including a large sailing ship with billowing white sails and smaller motorboats. The landscape extends further, revealing more islands in the distance, indicating a vast and inviting seascape. The large sailing ship with white sails is positioned in the mid-ground, heading towards the open sea, while smaller motorboats are closer to the docks and beach. ",
+  "source_assets": {
+    "image": "https://cdn.marble.worldlabs.ai/110e1b47-2f76-40e9-b256-3e1b3464584c/8949ed9a_image_prompt_sanitized.png",
+    "environment": "https://cdn.marble.worldlabs.ai/110e1b47-2f76-40e9-b256-3e1b3464584c/d49d54db-099e-42d2-8a0b-3ca04190be13_ceramic_150k.spz"
+  },
+  "attribution": "Imported public example. Original creation remains credited to its Marble author."
+}

@@ -1,0 +1,19 @@
+{
+  "id": "793b892f-319d-4c19-ad5a-c804a3e0e8b6",
+  "title": "Eagle's Nest Mountain Retreat",
+  "description": "The scene is a high-altitude mountain retreat, depicted in a realistic style with a sense of isolation and grandeur. The overall tone is awe-inspiring and serene, emphasizing the vastness of nature and a hidden, ancient dwelling. A large cave entrance, framed by white and golden feathers and scattered broken eggshells, is carved into the cliff face, suggesting a nesting site for a giant bird or mythical creature. Inside the cave, a warm fire glows, indicating habitation. The ground leading to the cave is covered with fragments of eggshells and white feathers, creating a path. To the right of the cave entrance, a cairn of stacked stones stands tall, acting as a marker or a sign of passage. The cliff path, made of rugged, light-colored stones, snakes along the mountain edge, lined by numerous smaller cairns and more feathers, guiding the way. The pathway extends towards a breathtaking panorama of mountains and a valley filled with a sea of clouds, with the tops of distant peaks breaking ",
+  "author": "Marcus Thompson",
+  "kind": "marble",
+  "source": "https://marble.worldlabs.ai/world/793b892f-319d-4c19-ad5a-c804a3e0e8b6",
+  "created": "2026-08-06T08:55:58+00:00",
+  "imported": "2026-11-30T08:23:42.173795+00:00",
+  "category": "Marble examples",
+  "image": "/api/studio/imports/marble/793b892f-319d-4c19-ad5a-c804a3e0e8b6/cover.jpg",
+  "environment": "/api/studio/imports/marble/793b892f-319d-4c19-ad5a-c804a3e0e8b6/environment.spz",
+  "original_prompt": "The scene is a high-altitude mountain retreat, depicted in a realistic style with a sense of isolation and grandeur. The overall tone is awe-inspiring and serene, emphasizing the vastness of nature and a hidden, ancient dwelling. A large cave entrance, framed by white and golden feathers and scattered broken eggshells, is carved into the cliff face, suggesting a nesting site for a giant bird or mythical creature. Inside the cave, a warm fire glows, indicating habitation. The ground leading to the cave is covered with fragments of eggshells and white feathers, creating a path. To the right of the cave entrance, a cairn of stacked stones stands tall, acting as a marker or a sign of passage. The cliff path, made of rugged, light-colored stones, snakes along the mountain edge, lined by numerous smaller cairns and more feathers, guiding the way. The pathway extends towards a breathtaking panorama of mountains and a valley filled with a sea of clouds, with the tops of distant peaks breaking through the mist. The valley below features a winding river, carving its way through the landscape, visible through the clouds. Along the cliff face, a collection of human-made objects, including a metal spoon, buckles, and rings, are nestled in a crevice, perhaps offerings or lost items. Further along the path, an intact nest, woven from sticks and twigs, contains a single, large, pale egg, surrounded by more feathers and eggshell fragments. The mountain range extends all around, providing a dramatic backdrop to this remote dwelling. ",
+  "source_assets": {
+    "image": "https://cdn.marble.worldlabs.ai/793b892f-319d-4c19-ad5a-c804a3e0e8b6/3f68ca41_multi-image_prompt_sanitized.png",
+    "environment": "https://cdn.marble.worldlabs.ai/793b892f-319d-4c19-ad5a-c804a3e0e8b6/ae37c9d3-06d9-443e-96d9-8963da2898c1_ceramic_150k.spz"
+  },
+  "attribution": "Imported public example. Original creation remains credited to its Marble author."
+}

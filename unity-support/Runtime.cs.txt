@@ -1,0 +1,56 @@
+using UnityEngine;
+
+namespace __NAMESPACE__
+{
+    [RequireComponent(typeof(CharacterController))]
+    public sealed class ReveriePlayer : MonoBehaviour
+    {
+        public Transform view;
+        public float speed = 2.5f;
+        public float jumpHeight = .55f;
+        float verticalSpeed;
+        float pitch;
+
+        void Start() { pitch = view.localEulerAngles.x; if (pitch > 180) pitch -= 360; }
+
+        void Update()
+        {
+            var controller = GetComponent<CharacterController>();
+            Vector2 move = Vector2.zero, look = Vector2.zero;
+            bool looking = false, jump = false, escape = false;
+#if ENABLE_INPUT_SYSTEM
+            var keys = CurrentDevice("Keyboard");
+            var mouse = CurrentDevice("Mouse");
+            if (keys != null)
+            {
+                move.x = (Pressed(keys, "dKey") || Pressed(keys, "rightArrowKey") ? 1 : 0) - (Pressed(keys, "aKey") || Pressed(keys, "leftArrowKey") ? 1 : 0);
+                move.y = (Pressed(keys, "wKey") || Pressed(keys, "upArrowKey") ? 1 : 0) - (Pressed(keys, "sKey") || Pressed(keys, "downArrowKey") ? 1 : 0);
+                jump = Pressed(keys, "spaceKey", "wasPressedThisFrame"); escape = Pressed(keys, "escapeKey", "wasPressedThisFrame");
+            }
+            if (mouse != null) { looking = Pressed(mouse, "rightButton"); var mouseDelta = mouse.GetType().GetProperty("delta").GetValue(mouse); look = (Vector2)mouseDelta.GetType().GetMethod("ReadValue", System.Type.EmptyTypes).Invoke(mouseDelta, null) * .12f; }
+#elif ENABLE_LEGACY_INPUT_MANAGER
+            move = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
+            looking = Input.GetMouseButton(1); look = new Vector2(Input.GetAxis("Mouse X"), Input.GetAxis("Mouse Y")) * 2;
+            jump = Input.GetKeyDown(KeyCode.Space); escape = Input.GetKeyDown(KeyCode.Escape);
+#endif
+            if (looking && !escape)
+            {
+                Cursor.lockState = CursorLockMode.Locked; Cursor.visible = false;
+                transform.Rotate(0, look.x, 0); pitch = Mathf.Clamp(pitch - look.y, -85, 85);
+                view.localRotation = Quaternion.Euler(pitch, 0, 0);
+            }
+            else { Cursor.lockState = CursorLockMode.None; Cursor.visible = true; }
+            if (controller.isGrounded && verticalSpeed < 0) verticalSpeed = -2;
+            if (jump && controller.isGrounded) verticalSpeed = Mathf.Sqrt(jumpHeight * 19.62f);
+            verticalSpeed -= 9.81f * Time.deltaTime;
+            Vector3 delta = transform.TransformDirection(new Vector3(move.x, 0, move.y).normalized) * speed;
+            delta.y = verticalSpeed; controller.Move(delta * Time.deltaTime);
+        }
+        void OnDisable() { Cursor.lockState = CursorLockMode.None; Cursor.visible = true; }
+#if ENABLE_INPUT_SYSTEM
+        // Reflection keeps this local package usable with either input backend, without a mandatory Input System dependency.
+        static object CurrentDevice(string name) { var type = System.Type.GetType("UnityEngine.InputSystem." + name + ", Unity.InputSystem"); return type?.GetProperty("current").GetValue(null); }
+        static bool Pressed(object device, string key, string state = "isPressed") { var control = device.GetType().GetProperty(key).GetValue(device); return (bool)control.GetType().GetProperty(state).GetValue(control); }
+#endif
+    }
+}

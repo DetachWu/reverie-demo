@@ -1,0 +1,19 @@
+{
+  "id": "6425f0fd-fed4-4569-9d92-1ea90f5627d0",
+  "title": "Lisbon Tram through Cobbled Streets",
+  "description": "The scene is a vibrant city street in Lisbon, rendered with an animated, painterly style, evoking a charming and picturesque atmosphere during a warm sunset. The overall tone is inviting and nostalgic, depicting a lively urban landscape bathed in soft, golden light. A classic yellow tram, its headlights gleaming, navigates a winding cobblestone street, its tracks guiding it uphill. The street is lined with multi-story buildings, their facades painted in various cheerful colors such as blue, red, and yellow, each adorned with balconies and windows. Many buildings feature traditional Portuguese tiles, adding intricate patterns and a distinct cultural touch to the architecture. Stores and cafes occupy the ground floors, some with awnings extended over outdoor seating areas where potted plants add splashes of greenery. In the background, hills rise, densely packed with more white and pastel-colored buildings, culminating in a distant bridge that spans a river under a dramatic sky filled wi",
+  "author": "Aaron Smith",
+  "kind": "marble",
+  "source": "https://marble.worldlabs.ai/world/6425f0fd-fed4-4569-9d92-1ea90f5627d0",
+  "created": "2026-06-17T05:41:30+00:00",
+  "imported": "2026-11-30T08:23:46.040009+00:00",
+  "category": "Marble examples",
+  "image": "/api/studio/imports/marble/6425f0fd-fed4-4569-9d92-1ea90f5627d0/cover.jpg",
+  "environment": "/api/studio/imports/marble/6425f0fd-fed4-4569-9d92-1ea90f5627d0/environment.spz",
+  "original_prompt": "The scene is a vibrant city street in Lisbon, rendered with an animated, painterly style, evoking a charming and picturesque atmosphere during a warm sunset. The overall tone is inviting and nostalgic, depicting a lively urban landscape bathed in soft, golden light. A classic yellow tram, its headlights gleaming, navigates a winding cobblestone street, its tracks guiding it uphill. The street is lined with multi-story buildings, their facades painted in various cheerful colors such as blue, red, and yellow, each adorned with balconies and windows. Many buildings feature traditional Portuguese tiles, adding intricate patterns and a distinct cultural touch to the architecture. Stores and cafes occupy the ground floors, some with awnings extended over outdoor seating areas where potted plants add splashes of greenery. In the background, hills rise, densely packed with more white and pastel-colored buildings, culminating in a distant bridge that spans a river under a dramatic sky filled with scattered clouds. Street lamps with ornate ironwork are strategically placed along the thoroughfare, illuminating the path as evening approaches. Power lines for the tram crisscross overhead, adding to the urban complexity. The blue building on the left has laundry hanging from one of its balconies, while the red and yellow buildings on the right showcase wrought iron balconies with potted plants. The yellow tram proceeds up the hill, following the curvature of the cobblestone street. The numerous buildings ascend the distant hills, creating a layered effect. ",
+  "source_assets": {
+    "image": "https://cdn.marble.worldlabs.ai/6425f0fd-fed4-4569-9d92-1ea90f5627d0/73f8c8c9_image_prompt_sanitized.png",
+    "environment": "https://cdn.marble.worldlabs.ai/6425f0fd-fed4-4569-9d92-1ea90f5627d0/9b5f70c7-36d4-4161-9ceb-030c71c3def2_ceramic_150k.spz"
+  },
+  "attribution": "Imported public example. Original creation remains credited to its Marble author."
+}

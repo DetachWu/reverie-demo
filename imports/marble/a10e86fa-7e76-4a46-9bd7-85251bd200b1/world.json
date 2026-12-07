@@ -1,0 +1,19 @@
+{
+  "id": "a10e86fa-7e76-4a46-9bd7-85251bd200b1",
+  "title": "Elegant Grand Office Study Room",
+  "description": "The scene is an opulent, classic office or study room, rendered in a highly realistic style with an antique and sophisticated tone, exuding an air of quiet grandeur and intellectual pursuits. The room is enveloped in rich, dark red wallpaper that ascends to an ornate, gold-trimmed ceiling, contrasting with the warm, herringbone parquet flooring. A large, circular mahogany desk occupies the central space of the room, meticulously organized with documents, writing implements, and a small, illuminated lamp, indicating a space of diligent work. Plush, red leather armchairs are positioned around the desk, suggesting a setting for intimate discussions or focused study. Along the right wall, a lavish red chaise lounge with carved wooden accents invites repose, nestled beside a tall, dark wooden cabinet that houses numerous small drawers, indicative of a vast collection of papers or artifacts. A grand window with heavy, dark red drapes overlooks a serene, classical courtyard with manicured tre",
+  "author": "USA Geri",
+  "kind": "marble",
+  "source": "https://marble.worldlabs.ai/world/a10e86fa-7e76-4a46-9bd7-85251bd200b1",
+  "created": "2026-08-06T11:51:08+00:00",
+  "imported": "2026-11-30T08:23:39.490692+00:00",
+  "category": "Marble examples",
+  "image": "/api/studio/imports/marble/a10e86fa-7e76-4a46-9bd7-85251bd200b1/cover.jpg",
+  "environment": "/api/studio/imports/marble/a10e86fa-7e76-4a46-9bd7-85251bd200b1/environment.spz",
+  "original_prompt": "The scene is an opulent, classic office or study room, rendered in a highly realistic style with an antique and sophisticated tone, exuding an air of quiet grandeur and intellectual pursuits. The room is enveloped in rich, dark red wallpaper that ascends to an ornate, gold-trimmed ceiling, contrasting with the warm, herringbone parquet flooring. A large, circular mahogany desk occupies the central space of the room, meticulously organized with documents, writing implements, and a small, illuminated lamp, indicating a space of diligent work. Plush, red leather armchairs are positioned around the desk, suggesting a setting for intimate discussions or focused study. Along the right wall, a lavish red chaise lounge with carved wooden accents invites repose, nestled beside a tall, dark wooden cabinet that houses numerous small drawers, indicative of a vast collection of papers or artifacts. A grand window with heavy, dark red drapes overlooks a serene, classical courtyard with manicured trees and stone buildings, allowing ample natural light to flood the room. The left side of the room features a dark grand piano, suggesting a space for cultural enrichment, accompanied by a classical statue standing guard. The walls are adorned with various paintings and mirrors in gilded frames, adding to the room’s historical elegance. The lighting emanates from several wall sconces and a central ceiling chandelier, casting a warm, inviting glow throughout the space. An open doorway on the left leads into an adjoining room, hinting at a larger, similarly styled residence. ",
+  "source_assets": {
+    "image": "https://cdn.marble.worldlabs.ai/a10e86fa-7e76-4a46-9bd7-85251bd200b1/7023548e_image_prompt_sanitized.png",
+    "environment": "https://cdn.marble.worldlabs.ai/a10e86fa-7e76-4a46-9bd7-85251bd200b1/24042d5d-8b3d-4b63-80f7-29ada7ff90f1_ceramic_150k.spz"
+  },
+  "attribution": "Imported public example. Original creation remains credited to its Marble author."
+}

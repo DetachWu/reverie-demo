@@ -1,0 +1,19 @@
+{
+  "id": "2c4393fe-e468-44de-9b75-b38401c2f41c",
+  "title": "Deserted Room with Mechanical Debris",
+  "description": "The scene is a highly realistic portrayal of an abandoned, sand-filled room, exuding a sense of mystery and desolation. The overall tone is one of stark neglect and decay, amplified by the dusty environment and worn machinery. The room is enclosed by rough-hewn brick walls, a portion of which has crumbled away, revealing a more uneven, earthen texture beneath. The ceiling, also constructed from similar bricks, suggests a subterranean or deeply embedded structure. A series of small, rectangular openings high on one wall allows shafts of bright, golden light to penetrate the gloom, creating dramatic rays that illuminate the swirling dust motes in the air. The floor is entirely covered in fine sand, forming dunes and drifts that partially engulf various pieces of discarded machinery and debris. On the right side of the room, a tall server rack, laden with wires and old electronic components, stands amidst the sand. To the left, several industrial machines with robotic arms and control pan",
+  "author": "hy j",
+  "kind": "marble",
+  "source": "https://marble.worldlabs.ai/world/2c4393fe-e468-44de-9b75-b38401c2f41c",
+  "created": "2026-08-06T15:34:04+00:00",
+  "imported": "2026-11-30T08:23:37.625876+00:00",
+  "category": "Marble examples",
+  "image": "/api/studio/imports/marble/2c4393fe-e468-44de-9b75-b38401c2f41c/cover.jpg",
+  "environment": "/api/studio/imports/marble/2c4393fe-e468-44de-9b75-b38401c2f41c/environment.spz",
+  "original_prompt": "The scene is a highly realistic portrayal of an abandoned, sand-filled room, exuding a sense of mystery and desolation. The overall tone is one of stark neglect and decay, amplified by the dusty environment and worn machinery. The room is enclosed by rough-hewn brick walls, a portion of which has crumbled away, revealing a more uneven, earthen texture beneath. The ceiling, also constructed from similar bricks, suggests a subterranean or deeply embedded structure. A series of small, rectangular openings high on one wall allows shafts of bright, golden light to penetrate the gloom, creating dramatic rays that illuminate the swirling dust motes in the air. The floor is entirely covered in fine sand, forming dunes and drifts that partially engulf various pieces of discarded machinery and debris. On the right side of the room, a tall server rack, laden with wires and old electronic components, stands amidst the sand. To the left, several industrial machines with robotic arms and control panels lie partially buried in the sand. Scattered tools and metallic fragments are visible across the sandy floor, indicating previous activity now long ceased. A lone, simple wooden chair stands in the center of the room, facing the wall with the light-emitting openings, drawing attention to the starkness of the space. The brick walls extend around the entire perimeter, continuing the rugged, excavated aesthetic. The sand dunes undulate consistently across the floor, suggesting a uniform environment outside the visible area. ",
+  "source_assets": {
+    "image": "https://cdn.marble.worldlabs.ai/2c4393fe-e468-44de-9b75-b38401c2f41c/d115fa81_image_prompt_sanitized.png",
+    "environment": "https://cdn.marble.worldlabs.ai/2c4393fe-e468-44de-9b75-b38401c2f41c/cdceba19-5a0c-47cf-b57b-ced86d1a3c1f_ceramic_150k.spz"
+  },
+  "attribution": "Imported public example. Original creation remains credited to its Marble author."
+}

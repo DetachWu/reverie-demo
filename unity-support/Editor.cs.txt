@@ -1,0 +1,204 @@
+using System;
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEditor.PackageManager;
+using UnityEditor.PackageManager.Requests;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.SceneManagement;
+
+namespace __NAMESPACE__
+{
+    [Serializable] public sealed class WorldConfig
+    {
+        public string id, title, description, credit;
+        public float floorY, floorWidth, floorDepth, playerHeight, verticalFov;
+        public float[] cameraPosition, cameraForward, cameraUp, environmentScale;
+    }
+
+    [InitializeOnLoad]
+    public sealed class ReverieSetup : EditorWindow
+    {
+        const string PackageName = "__PACKAGE__";
+        static AddRequest install;
+        static string error;
+        static string Root => UnityEditor.PackageManager.PackageInfo.FindForAssembly(typeof(ReverieSetup).Assembly).resolvedPath;
+        static string ScenePath => "Assets/ReverieWorlds/__ID__/World.unity";
+        static string StreamingFolder => "Assets/StreamingAssets/Reverie/__ID__";
+        static Type RendererType => AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType("GaussianSplatting.Runtime.GaussianSplatRenderer")).FirstOrDefault(t => t != null);
+        static ReverieSetup() { EditorApplication.delayCall += EnsureRenderer; }
+
+        static void EnsureRenderer()
+        {
+            if (RendererType != null) { if (!OpenDedicatedProject()) ShowOnce(); return; }
+            if (EditorApplication.isCompiling || EditorApplication.isUpdating) { EditorApplication.delayCall += EnsureRenderer; return; }
+            var sibling = Path.GetFullPath(Path.Combine(Root, "../org.nesnausk.gaussian-splatting"));
+            if (!File.Exists(Path.Combine(sibling, "package.json"))) sibling = Path.GetFullPath(Path.Combine(Root, "../GaussianSplatting"));
+            if (!File.Exists(Path.Combine(sibling, "package.json"))) { error = "Keep the GaussianSplatting folder beside ReverieWorld, then use Retry setup."; ShowOnce(); return; }
+            install = Client.Add("file:" + sibling.Replace('\\', '/'));
+            EditorApplication.update += PollInstall;
+        }
+        static void PollInstall()
+        {
+            if (install == null || !install.IsCompleted) return;
+            EditorApplication.update -= PollInstall;
+            if (install.Status == StatusCode.Failure) error = install.Error.message;
+            install = null; ShowOnce();
+        }
+        [Serializable] sealed class DedicatedWorld { public string worldPackage; public bool autoOpenWorld; }
+        static bool OpenDedicatedProject()
+        {
+            const string marker = "Assets/ReverieWorld.json";
+            if (!File.Exists(marker)) return false;
+            var dedicated = JsonUtility.FromJson<DedicatedWorld>(File.ReadAllText(marker));
+            if (dedicated.worldPackage != PackageName || !dedicated.autoOpenWorld) return false;
+            if (EditorApplication.isCompiling || EditorApplication.isUpdating) { EditorApplication.delayCall += EnsureRenderer; return true; }
+            var key = PackageName + ".opened";
+            if (SessionState.GetBool(key, false)) return true;
+            SessionState.SetBool(key, true);
+            try
+            {
+                OpenWorld();
+                EditorBuildSettings.scenes = new[] {new EditorBuildSettingsScene(ScenePath, true)};
+                Debug.Log("REVERIE_PROJECT_AUTO_OPENED " + ScenePath);
+            }
+            catch(Exception e) { error=e.Message; Debug.LogException(e); ShowOnce(); }
+            return true;
+        }
+        static void ShowOnce()
+        {
+            if (Application.isBatchMode || SessionState.GetBool(PackageName, false)) return;
+            SessionState.SetBool(PackageName, true); ShowWindow();
+        }
+        [MenuItem("Reverie/World __ID__/Open setup")]
+        public static void ShowWindow() { var w = GetWindow<ReverieSetup>("Reverie world"); w.minSize = new Vector2(410, 320); w.Show(); }
+        void OnGUI()
+        {
+            GUILayout.Space(20);
+            var config = ReadConfig();
+            GUILayout.Label(config.title, EditorStyles.boldLabel);
+            GUILayout.Space(10);
+            GUILayout.Label("A photograph becomes a place.", EditorStyles.wordWrappedLabel);
+            GUILayout.Space(15);
+            if (!string.IsNullOrEmpty(error)) EditorGUILayout.HelpBox(error, MessageType.Error);
+            else if (RendererType == null) EditorGUILayout.HelpBox("Installing the bundled local splat renderer. Unity will resolve its standard package dependencies.", MessageType.Info);
+            EditorGUILayout.HelpBox("Open world creates a scene with a walkable ground BoxCollider and a first-person player. WASD to move, hold right mouse to look, Space to jump.", MessageType.Info);
+            if (SystemInfo.graphicsDeviceType == GraphicsDeviceType.Direct3D11)
+                EditorGUILayout.HelpBox("This editor uses Direct3D11. Open world configures Direct3D12; restart Unity once to render the splat environment.", MessageType.Warning);
+            GUILayout.Space(12);
+            using (new EditorGUI.DisabledScope(RendererType == null || EditorApplication.isCompiling))
+                if (GUILayout.Button("Open world", GUILayout.Height(40)) && EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+                {
+                    try { OpenWorld(); error = null; } catch (Exception e) { error = e.Message; Debug.LogException(e); }
+                }
+            if (RendererType == null && install == null && GUILayout.Button("Retry setup")) { error = null; EnsureRenderer(); }
+            if (File.Exists(ScenePath) && GUILayout.Button("Select walkable ground"))
+                Selection.activeGameObject = GameObject.Find("Walkable Ground");
+            GUILayout.Space(10);
+            if (!string.IsNullOrEmpty(config.credit)) GUILayout.Label(config.credit, EditorStyles.wordWrappedMiniLabel);
+        }
+        static WorldConfig ReadConfig() => JsonUtility.FromJson<WorldConfig>(File.ReadAllText(Path.Combine(Root, "Content/world.json")));
+        static Vector3 Vector(float[] v) => new Vector3(v[0], v[1], v[2]);
+
+        [MenuItem("Reverie/World __ID__/Create scene")]
+        public static void OpenWorld()
+        {
+            if (RendererType == null) throw new InvalidOperationException("Wait for the GaussianSplatting package to finish installing.");
+            ConfigureGraphics();
+            var config = ReadConfig();
+            Directory.CreateDirectory(Path.GetDirectoryName(ScenePath));
+            Directory.CreateDirectory(StreamingFolder);
+            File.Copy(Path.Combine(Root, "Content/environment.spz"), StreamingFolder + "/environment.spz", true);
+            AssetDatabase.Refresh();
+            if (File.Exists(ScenePath)) { EditorSceneManager.OpenScene(ScenePath); return; }
+            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            RenderSettings.ambientMode = AmbientMode.Trilight;
+            RenderSettings.ambientSkyColor = new Color(.7f, .73f, .78f);
+            RenderSettings.ambientEquatorColor = new Color(.5f, .5f, .5f);
+            var light = new GameObject("Sun").AddComponent<Light>(); light.type = LightType.Directional; light.intensity = 1.2f; light.transform.rotation = Quaternion.Euler(45, -30, 0);
+            var world = new GameObject(config.title);
+            var environment = new GameObject("Splat Environment"); environment.transform.SetParent(world.transform);
+            // The renderer preserves source XYZ. Mirror Z to convert right-handed world coordinates to Unity.
+            environment.transform.localScale = Vector(config.environmentScale);
+            var renderer = environment.AddComponent(RendererType);
+            RendererType.GetField("m_SourcePath").SetValue(renderer, "Reverie/__ID__/environment.spz");
+            EditorUtility.SetDirty(renderer);
+            var models = Directory.Exists(Path.Combine(Root, "Content/Objects")) ? AssetDatabase.FindAssets("t:Model", new[] {"Packages/" + PackageName + "/Content/Objects"}) : Array.Empty<string>();
+            foreach (var path in models.Select(AssetDatabase.GUIDToAssetPath))
+            {
+                var model = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+                if (model == null) continue;
+                var obj = (GameObject)PrefabUtility.InstantiatePrefab(model); obj.transform.SetParent(world.transform, false);
+                var materialFolder = "Assets/ReverieWorlds/__ID__/Materials"; Directory.CreateDirectory(materialFolder);
+                var materialPath = materialFolder + "/" + Path.GetFileName(Path.GetDirectoryName(path)) + ".mat";
+                var material = AssetDatabase.LoadAssetAtPath<Material>(materialPath);
+                if (material == null)
+                {
+                    material = new Material(Shader.Find(GraphicsSettings.currentRenderPipeline == null ? "Standard" : "Universal Render Pipeline/Lit"));
+                    var texturePath = Path.GetDirectoryName(path).Replace('\\','/') + "/model.png";
+                    AssetDatabase.ImportAsset(texturePath, ImportAssetOptions.ForceSynchronousImport);
+                    var texture = AssetDatabase.LoadAssetAtPath<Texture2D>(texturePath);
+                    Debug.Log("REVERIE_TEXTURE " + texturePath + " imported=" + (texture != null));
+                    if(texture != null) { material.mainTexture = texture; material.color = Color.white; }
+                    else material.color = new Color(.72f, .69f, .63f);
+                    if(material.HasProperty("_Glossiness")) material.SetFloat("_Glossiness",.3f);
+                    if(material.HasProperty("_Smoothness")) material.SetFloat("_Smoothness",.3f);
+                    AssetDatabase.CreateAsset(material, materialPath);
+                }
+                foreach(var meshRenderer in obj.GetComponentsInChildren<Renderer>()) meshRenderer.sharedMaterials = Enumerable.Repeat(material, meshRenderer.sharedMaterials.Length).ToArray();
+                var renderers = obj.GetComponentsInChildren<Renderer>();
+                if (renderers.Length > 0) { var b = renderers[0].bounds; foreach (var r in renderers.Skip(1)) b.Encapsulate(r.bounds); var box = obj.AddComponent<BoxCollider>(); box.center = obj.transform.InverseTransformPoint(b.center); box.size = b.size; }
+            }
+            var ground = new GameObject("Walkable Ground"); ground.transform.SetParent(world.transform);
+            ground.transform.position = new Vector3(0, config.floorY - .15f, 0);
+            var floor = ground.AddComponent<BoxCollider>(); floor.size = new Vector3(config.floorWidth, .3f, config.floorDepth); ground.isStatic = true;
+            var eye = Vector(config.cameraPosition); var forward = Vector(config.cameraForward).normalized;
+            var player = new GameObject("Reverie Player");
+            player.transform.position = new Vector3(eye.x, config.floorY + .035f, eye.z);
+            var planar = new Vector3(forward.x, 0, forward.z); if (planar.sqrMagnitude < .001f) planar = Vector3.forward;
+            player.transform.rotation = Quaternion.LookRotation(planar, Vector3.up);
+            var controller = player.AddComponent<CharacterController>(); controller.height = config.playerHeight; controller.radius = Mathf.Min(.25f, config.playerHeight * .18f);
+            controller.center = Vector3.up * config.playerHeight * .5f; controller.skinWidth = .01f; controller.stepOffset = Mathf.Min(.25f, config.playerHeight * .2f);
+            var camera = new GameObject("Main Camera").AddComponent<Camera>(); camera.tag = "MainCamera"; camera.transform.SetParent(player.transform, false);
+            camera.transform.localPosition = Vector3.up * (config.playerHeight - .12f); camera.transform.rotation = Quaternion.LookRotation(forward, Vector(config.cameraUp));
+            camera.nearClipPlane = .01f; camera.farClipPlane = 2000; camera.fieldOfView = config.verticalFov; camera.clearFlags = CameraClearFlags.SolidColor; camera.backgroundColor = new Color(.075f, .07f, .06f); camera.AddAudioListener();
+            var walk = player.AddComponent<ReveriePlayer>(); walk.view = camera.transform; walk.speed = Mathf.Max(.5f, config.playerHeight * 1.6f);
+            EditorSceneManager.SaveScene(scene, ScenePath);
+            AssetDatabase.SaveAssets(); Selection.activeGameObject = ground;
+            if (SceneView.lastActiveSceneView != null) SceneView.lastActiveSceneView.LookAt(eye + forward * 3, camera.transform.rotation, 4);
+            Debug.Log("REVERIE_SCENE_READY " + ScenePath + " ground=" + floor.size);
+        }
+        static void ConfigureGraphics()
+        {
+            if (Application.platform == RuntimePlatform.WindowsEditor)
+            {
+                PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.StandaloneWindows64, false);
+                PlayerSettings.SetGraphicsAPIs(BuildTarget.StandaloneWindows64, new[] {GraphicsDeviceType.Direct3D12, GraphicsDeviceType.Direct3D11});
+            }
+            var pipeline = GraphicsSettings.currentRenderPipeline;
+            if (pipeline == null) return;
+            if (!pipeline.GetType().Name.Contains("Universal")) throw new InvalidOperationException("Use a Built-in or Unity 6 URP project for this world.");
+#if !UNITY_6000_0_OR_NEWER
+            throw new InvalidOperationException("This SPZ renderer needs Unity 6 for URP. Open the package in a Built-in project, or upgrade the URP project to Unity 6.");
+#else
+            var featureType = RendererType.Assembly.GetType("GaussianSplatting.Runtime.GaussianSplatURPFeature");
+            var pipelineData = new SerializedObject(pipeline); var list = pipelineData.FindProperty("m_RendererDataList");
+            if (featureType == null || list == null) throw new InvalidOperationException("The URP splat feature is not available. Check package compilation.");
+            for (int i = 0; i < list.arraySize; ++i)
+            {
+                var data = list.GetArrayElementAtIndex(i).objectReferenceValue; if (data == null) continue;
+                var serialized = new SerializedObject(data); var features = serialized.FindProperty("m_RendererFeatures"); if (features == null) continue;
+                bool exists = false; for (int j = 0; j < features.arraySize; ++j) if (features.GetArrayElementAtIndex(j).objectReferenceValue?.GetType() == featureType) exists = true;
+                if (exists) continue;
+                if (!AssetDatabase.IsOpenForEdit(data)) throw new InvalidOperationException("The current URP Renderer Data is read-only. Use an editable Renderer Data asset.");
+                var feature = ScriptableObject.CreateInstance(featureType); feature.name = "Reverie Gaussian Splats";
+                AssetDatabase.AddObjectToAsset(feature, data); features.InsertArrayElementAtIndex(features.arraySize); features.GetArrayElementAtIndex(features.arraySize - 1).objectReferenceValue = feature;
+                serialized.ApplyModifiedPropertiesWithoutUndo(); EditorUtility.SetDirty(data);
+            }
+#endif
+        }
+    }
+    static class CameraExtension { public static void AddAudioListener(this Camera camera) { camera.gameObject.AddComponent<AudioListener>(); } }
+}

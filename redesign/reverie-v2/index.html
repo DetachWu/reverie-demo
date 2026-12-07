@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f5ee"><title>Reverie — A place to return to</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%2318181d'/%3E%3Ccircle cx='18' cy='20' r='11' fill='none' stroke='%23f3e8dc' stroke-width='2'/%3E%3Cpath d='M25 9a11 11 0 0 0 0 22' fill='none' stroke='%23f3e8dc' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/reverie/style.css">
+  <link rel="stylesheet" href="/reverie/paper.css">
+  <link rel="stylesheet" href="/reverie/interactions.css">
+  <script type="importmap">{"imports":{"three":"/three/build/three.module.min.js","three/addons/":"/three/examples/jsm/"}}</script>
+</head>
+<body>
+  <!-- Form: a photograph becomes a place; the empty canvas expands only when a memory is added. -->
+  <div class="paper-background marble-background" aria-hidden="true"><canvas id="marbleSurface"></canvas></div>
+  <header class="topbar">
+    <button class="brand" id="homeButton" aria-label="Reverie home"><span class="brand-mark" aria-hidden="true"></span><span>Reverie</span></button>
+    <nav aria-label="Main navigation">
+      <button data-page="workbench" class="nav-item active" aria-current="page">Workbench</button>
+      <button data-page="community" class="nav-item">Community</button>
+      <button data-page="memories" class="nav-item">Memories</button>
+      <button id="apiButton" class="nav-item" popovertarget="apiPanel">API <span id="keyIndicator" class="connection-dot" aria-label="Key status"></span></button>
+      <button class="avatar" id="accountButton" popovertarget="accountPanel" aria-label="Account"><span id="avatarLetter">S</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="workbench" class="page workbench" aria-label="Workbench">
+      <div class="hero-heading"><h1>Reverie</h1><p>A moment, remembered. A world, returned to.</p></div>
+      <div id="emptyUpload" class="upload-start">
+        <button id="addPhoto" class="add-photo" aria-label="Add a photograph"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 8v32M8 24h32"/></svg></button>
+        <p id="dropHint">Bring a photograph.</p><p class="demo-note" style="font-size:12px;opacity:.65;text-align:center">Public demo · Add your own API keys to generate.<br>Explore Community or Memories for existing worlds.</p>
+      </div>
+      <div id="photoWorkspace" class="photo-workspace" hidden>
+        <div class="photo-surface" id="photoSurface"><img id="sourcePhoto" alt="Your photograph"><div id="worldViewer" class="world-viewer" hidden></div>
+          <div id="worldBusy" class="world-busy" hidden><div class="portal-loader" aria-hidden="true"><i></i><i></i><i></i></div><h2>Giving your memory a world</h2><p id="worldMessage">Preparing the space</p><button id="leaveWorld" class="text-button">Back to assets</button></div>
+          <button id="replacePhoto" class="surface-button" aria-label="Replace photograph" title="Replace photograph"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        </div>
+        <div class="photo-footer"><span id="photoLabel"></span><span id="worldHint" hidden>Drag to explore</span></div>
+        <div class="main-actions"><button id="generate" class="primary">Generate <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg></button><button id="editWorld" class="secondary" hidden>Edit objects</button><button id="downloadWorld" class="primary" hidden>Download world <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m-4-4 4 4 4-4M4 16h12"/></svg></button><button id="newTask" class="secondary" type="button" hidden>New task</button></div>
+      </div>
+      <input id="photoFile" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+    </section>
+
+    <section id="community" class="page community-page" hidden>
+      <div class="section-heading"><h1>Somewhere, someone remembers.</h1><p>Wander through worlds, and the light they hold.</p></div>
+      <div class="community-toolbar"><span class="toolbar-spacer" aria-hidden="true"></span><div id="communityFilters" class="filters" role="group" aria-label="Filter worlds"></div><button id="publishWork" class="community-add" aria-label="Share a work from your library" title="Share a work"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
+      <div id="communityGallery" class="community-gallery" aria-label="World gallery"></div>
+    </section>
+
+    <section id="memories" class="page memories-page" hidden>
+      <div id="memoryEmpty" class="empty-library" hidden><span class="brand-mark"></span><h2>A memory begins with a photograph.</h2><button class="secondary" data-page="workbench">Create your first world</button></div>
+      <div id="memoryStage" class="memory-stage" hidden>
+        <div id="memoryWheel" class="memory-wheel" tabindex="0" aria-label="Scroll your memories"><div class="wheel-orbit" aria-hidden="true"></div><div id="wheelCards"></div><span class="wheel-hint">Scroll to remember</span></div>
+        <div id="memoryFocus" class="memory-focus"><div class="memory-image-wrap"><img id="memoryPhoto" alt="Selected memory"><div id="memoryViewer" class="memory-viewer" hidden></div><div id="memoryLoading" class="viewer-loading" hidden><span class="spinner"></span><span>Opening this world</span></div></div><span class="viewer-caption">A photograph becomes a place.</span></div>
+        <aside class="memory-info"><span class="eyebrow" id="memoryDate"></span><h2 id="memoryTitle"></h2><p id="memoryDescription"></p><button id="openMemory" class="secondary">Open in workbench</button><button id="memoryDownload" class="text-button">Download</button></aside>
+      </div>
+    </section>
+  </main>
+
+  <div id="apiPanel" class="popover api-panel" popover>
+    <div class="panel-heading"><h2>Your API keys</h2><button class="icon-button" popovertarget="apiPanel" popovertargetaction="hide" aria-label="Close API menu">×</button></div>
+    <form id="keyForm" autocomplete="off"><label>OpenAI<input id="openaiKey" name="openai" type="password" placeholder="Add your key" autocomplete="new-password" spellcheck="false"></label><label>Atlas<input id="atlasKey" name="atlas" type="password" placeholder="Add your key" autocomplete="new-password" spellcheck="false"></label><label>Rodin<input id="rodinKey" name="rodin" type="password" placeholder="Add your key" autocomplete="new-password" spellcheck="false"></label><div class="panel-footer"><span>Session only · cleared on sign out</span><button class="primary" type="submit">Save keys</button></div><p id="keyStatus" role="status">Use your own OpenAI, Atlas and Rodin keys. Generation is charged to your provider accounts. Keys stay in server memory for this session.</p></form>
+  </div>
+  <div id="accountPanel" class="popover account-panel" popover><div class="account-summary"><span class="avatar" id="accountInitial">S</span><div><strong id="accountName">Your studio</strong><span>Private demo session</span></div></div><button id="settingsButton">Settings <span>⌘</span></button><button id="signOut">Sign out <span>↗</span></button></div>
+
+  <dialog id="flowDialog" class="flow-dialog"><header class="dialog-header"><div class="history-controls"><button id="flowBack" class="back-button"><svg viewBox="0 0 20 20"><path d="m12 4-6 6 6 6"/></svg>Back</button><button id="flowForward" class="back-button" disabled>Forward<svg viewBox="0 0 20 20"><path d="m8 4 6 6-6 6"/></svg></button></div><div id="flowHeading"></div><button id="flowClose" class="icon-button" aria-label="Close editor">×</button></header><div id="flowContent" class="flow-content"></div><footer class="dialog-footer"><span id="flowStatus" role="status"></span><div class="flow-footer-actions"><button id="useSavedAssets" class="secondary" hidden>Use saved assets</button><button id="flowNext" class="primary">Next</button></div></footer></dialog>
+  <dialog id="addObjectDialog" class="object-picker-dialog"><header class="dialog-header"><span id="addObjectTitle">Add an object</span><button class="icon-button" data-close="addObjectDialog" aria-label="Close object selection">×</button></header><form id="addObjectForm"><div class="object-picker-layout"><div class="selection-stage"><div id="selectionImageWrap" class="selection-image-wrap"><img id="selectionPhoto" alt="Photograph for object selection"><canvas id="selectionCanvas" aria-label="Drag to draw a selection box"></canvas></div><p id="selectionHint" class="selection-hint">Draw a box, or let OpenAI find the object.</p></div><aside class="object-picker-sidebar"><label>Object name<input id="newObjectName" maxlength="80" placeholder="Optional name"></label><label>Describe the object<textarea id="newObjectDescription" maxlength="1024" required placeholder="For example: the silver spoon beside the cup"></textarea></label><div class="selection-actions"><button id="drawObjectBox" type="button" class="secondary">Draw a box</button><button id="autoObjectBox" type="button" class="secondary">Locate with OpenAI</button></div><button id="clearObjectBox" type="button" class="text-button" hidden>Clear selection</button><p id="objectSelectionStatus" role="status"></p></aside></div><footer class="dialog-footer"><span>Each added object is kept as a separate selection.</span><button id="saveObject" class="primary" type="submit">Add object</button></footer></form></dialog>
+  <dialog id="publishDialog" class="publish-dialog"><header class="dialog-header"><span>Share a world</span><button class="icon-button" data-close="publishDialog" aria-label="Close sharing">×</button></header><form id="publishForm"><div class="publish-layout"><section class="publish-library"><h2>Choose from your library</h2><div id="publishLibrary" class="publish-grid" role="radiogroup" aria-label="Choose a work"></div></section><aside class="publish-sidebar"><img id="publishPreview" alt="Selected work"><h2 id="publishTitle"></h2><p id="publishCredit"></p><label>Description<textarea id="publishDescription" maxlength="1600" required placeholder="Tell people about this world."></textarea></label><p id="publishStatus" role="status"></p></aside></div><footer class="dialog-footer"><span>Preview sharing in this session only.</span><button id="publishSubmit" class="primary" type="submit">Share world</button></footer></form></dialog>
+  <dialog id="assetDialog" class="asset-dialog"><header class="dialog-header"><button id="assetBack" class="back-button"><svg viewBox="0 0 20 20"><path d="m12 4-6 6 6 6"/></svg>Back to assets</button><span id="assetDialogTitle">Object details</span><button id="assetClose" class="icon-button" aria-label="Close asset details">×</button></header><div class="asset-detail-layout"><div class="asset-preview"><div id="assetViewer" class="asset-viewer"></div><div class="viewer-tools"><span>Drag to rotate</span><button id="resetAsset" class="icon-button" aria-label="Reset model view">↺</button></div></div><aside id="assetSidebar" class="asset-sidebar"></aside></div></dialog>
+  <dialog id="communityDialog" class="community-dialog"><header class="dialog-header"><button id="communityBack" class="back-button"><svg viewBox="0 0 20 20"><path d="m12 4-6 6 6 6"/></svg>Back to community</button><span>Inside a world</span><button id="communityClose" class="icon-button" aria-label="Close world">×</button></header><div class="community-detail-layout"><div class="community-preview"><img id="communityPhoto" alt="Selected world"><div id="communityViewer" hidden></div><div id="communityLoading" class="viewer-loading" hidden><span class="spinner"></span><span>Entering this world</span></div></div><aside class="community-sidebar"><span class="eyebrow" id="communityType"></span><h2 id="communityTitle"></h2><p id="communityDescription"></p><div class="author"><span id="communityInitial" class="avatar"></span><div><strong id="communityAuthor"></strong><span id="communityCredit"></span></div></div><a id="communitySource" class="text-button" target="_blank" rel="noreferrer">View original</a><span class="viewer-note">Drag to look around.</span></aside></div></dialog>
+  <dialog id="downloadDialog" class="small-dialog"><div class="panel-heading"><h2>Take this world with you.</h2><button class="icon-button" data-close="downloadDialog" aria-label="Close download menu">×</button></div><p class="dialog-intro">Keep the world, the objects, and a way back.</p><button id="downloadOriginal" class="download-option"><span><strong>World archive</strong><small>SPZ, original GLB assets, scene transforms</small></span><span>↓</span></button><button id="downloadUnity" class="download-option"><span><strong>Unity project</strong><small>Complete project · world, player & collisions</small></span><span>↓</span></button><p class="download-note">Extract the ZIP. In Unity Hub, choose Add project from disk and select the ReverieWorld folder. The scene opens automatically.</p><p id="downloadStatus" role="status"></p></dialog>
+  <dialog id="settingsDialog" class="small-dialog"><div class="panel-heading"><h2>Your studio</h2><button class="icon-button" data-close="settingsDialog" aria-label="Close settings">×</button></div><form id="profileForm"><label>Display name<input id="profileName" maxlength="60" required></label><label class="check-line"><input id="reduceMotion" type="checkbox"> Reduce motion</label><button class="primary">Save changes</button></form><p class="settings-note">Reverie means a daydream. A small space between remembering and returning.</p></dialog>
+  <div id="signedOut" class="signed-out" hidden><span class="brand-mark"></span><h1>Until you return.</h1><p>Your API keys have been cleared.</p><button id="returnStudio" class="primary">Return to your studio</button></div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="/reverie/app.js"></script>
+</body></html>

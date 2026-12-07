@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: reverie-demo
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: REVERIE_DATA_DIR
+        value: /app/.runtime
+      - key: PYTHONUNBUFFERED
+        value: "1"

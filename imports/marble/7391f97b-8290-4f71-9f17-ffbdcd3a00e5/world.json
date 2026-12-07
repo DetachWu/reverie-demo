@@ -1,0 +1,19 @@
+{
+  "id": "7391f97b-8290-4f71-9f17-ffbdcd3a00e5",
+  "title": "Vintage Music Bar Interior",
+  "description": "The scene is a photorealistic, cinematic interior of a 1960s American neighborhood music bar, emanating a warm, lived-in atmosphere with a muted, vintage color palette. The long rectangular floor plan provides clear sightlines throughout the space. The left side of the room features a dark wooden bar counter, extending into the unseen area, equipped with vintage liquor shelves, old beer taps, and glass racks behind it, all softly illuminated by warm backlights. Numerous worn leather bar stools line the entirety of the bar counter. Along the right wall, wooden booths with aged red vinyl seats continue to stretch, creating additional seating with ample walking space between tables. In the far corner of the room, a small raised live music stage hosts a vintage microphone stand, an upright piano, a drum kit, and a guitar amplifier, all bathed under a single overhead spotlight, integrated naturally into the bar's ambiance. The entire environment is characterized by dark wood wall paneling, ",
+  "author": "Ryo Kojima",
+  "kind": "marble",
+  "source": "https://marble.worldlabs.ai/world/7391f97b-8290-4f71-9f17-ffbdcd3a00e5",
+  "created": "2026-05-21T04:25:41+00:00",
+  "imported": "2026-11-30T08:23:52.026874+00:00",
+  "category": "Marble examples",
+  "image": "/api/studio/imports/marble/7391f97b-8290-4f71-9f17-ffbdcd3a00e5/cover.jpg",
+  "environment": "/api/studio/imports/marble/7391f97b-8290-4f71-9f17-ffbdcd3a00e5/environment.spz",
+  "original_prompt": "The scene is a photorealistic, cinematic interior of a 1960s American neighborhood music bar, emanating a warm, lived-in atmosphere with a muted, vintage color palette. The long rectangular floor plan provides clear sightlines throughout the space. The left side of the room features a dark wooden bar counter, extending into the unseen area, equipped with vintage liquor shelves, old beer taps, and glass racks behind it, all softly illuminated by warm backlights. Numerous worn leather bar stools line the entirety of the bar counter. Along the right wall, wooden booths with aged red vinyl seats continue to stretch, creating additional seating with ample walking space between tables. In the far corner of the room, a small raised live music stage hosts a vintage microphone stand, an upright piano, a drum kit, and a guitar amplifier, all bathed under a single overhead spotlight, integrated naturally into the bar's ambiance. The entire environment is characterized by dark wood wall paneling, exposed brick sections, a low ceiling with sturdy wooden beams, and walls adorned with vintage framed photographs, faded jazz and blues posters, and old neon beer signs. A glowing Wurlitzer jukebox stands in a corner, its light adding to the warm amber practical lighting from dim pendant lamps, enhancing the subtle haze and cinematic late-night atmosphere throughout the entire establishment. ",
+  "source_assets": {
+    "image": "https://cdn.marble.worldlabs.ai/7391f97b-8290-4f71-9f17-ffbdcd3a00e5/1967fee8_image_prompt_sanitized.png",
+    "environment": "https://cdn.marble.worldlabs.ai/7391f97b-8290-4f71-9f17-ffbdcd3a00e5/de1fa974-99b9-4da2-95a8-a97e94f28755_ceramic_150k.spz"
+  },
+  "attribution": "Imported public example. Original creation remains credited to its Marble author."
+}

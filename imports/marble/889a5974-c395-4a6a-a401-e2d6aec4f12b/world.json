@@ -1,0 +1,19 @@
+{
+  "id": "889a5974-c395-4a6a-a401-e2d6aec4f12b",
+  "title": "Futuristic Space Station Interior",
+  "description": "The scene is a futuristic space station interior, presented in a highly detailed and realistic style, evoking a sense of advanced technology and functional design. The overall tone is one of industriousness and sophisticated utility, with a focus on scientific exploration or operational control. The space station is meticulously designed with modular panels and various integrated systems, featuring numerous screens displaying complex data, readouts, and vivid imagery of mountain landscapes. A comfortable, ergonomic office chair with a ribbed backrest and armrests, upholstered in a cream-colored material, is centrally positioned at a workstation. The workstation is an L-shaped desk made of light-colored, durable composite material, covered with an array of monitors, keyboards, and scientific instruments, including a microscope and various control panels with buttons and switches. To the left of the chair, several stacked modules house additional computer equipment, with wires and cables",
+  "author": "Lucas Benites",
+  "kind": "marble",
+  "source": "https://marble.worldlabs.ai/world/889a5974-c395-4a6a-a401-e2d6aec4f12b",
+  "created": "2026-05-28T04:55:50+00:00",
+  "imported": "2026-11-30T08:23:50.707235+00:00",
+  "category": "Marble examples",
+  "image": "/api/studio/imports/marble/889a5974-c395-4a6a-a401-e2d6aec4f12b/cover.jpg",
+  "environment": "/api/studio/imports/marble/889a5974-c395-4a6a-a401-e2d6aec4f12b/environment.spz",
+  "original_prompt": "The scene is a futuristic space station interior, presented in a highly detailed and realistic style, evoking a sense of advanced technology and functional design. The overall tone is one of industriousness and sophisticated utility, with a focus on scientific exploration or operational control. The space station is meticulously designed with modular panels and various integrated systems, featuring numerous screens displaying complex data, readouts, and vivid imagery of mountain landscapes. A comfortable, ergonomic office chair with a ribbed backrest and armrests, upholstered in a cream-colored material, is centrally positioned at a workstation. The workstation is an L-shaped desk made of light-colored, durable composite material, covered with an array of monitors, keyboards, and scientific instruments, including a microscope and various control panels with buttons and switches. To the left of the chair, several stacked modules house additional computer equipment, with wires and cables neatly routed along the walls and ceilings. Above the workstation, overhead compartments and ventilation systems are integrated into the ceiling, along with strip lighting that illuminates the workspace. To the right, the scene transitions into a corridor or living quarters, characterized by white padded walls, exposed orange piping, and additional equipment secured to the bulkheads. This area includes circular hatches or portholes, suggesting access to other modules or views of space, and neatly stowed sleeping bags or cushions. The flooring throughout the space is a utilitarian gray with visible seams and access panels, consistent with a spacecraft environment. ",
+  "source_assets": {
+    "image": "https://cdn.marble.worldlabs.ai/889a5974-c395-4a6a-a401-e2d6aec4f12b/65d5b149_multi-image_prompt_sanitized.png",
+    "environment": "https://cdn.marble.worldlabs.ai/889a5974-c395-4a6a-a401-e2d6aec4f12b/ae4e053e-7734-47e6-a4d7-26209d5a65a1_ceramic_150k.spz"
+  },
+  "attribution": "Imported public example. Original creation remains credited to its Marble author."
+}

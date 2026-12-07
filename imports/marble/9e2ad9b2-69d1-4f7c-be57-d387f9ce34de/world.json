@@ -1,0 +1,19 @@
+{
+  "id": "9e2ad9b2-69d1-4f7c-be57-d387f9ce34de",
+  "title": "Bayou Private Investigator's Office",
+  "description": "The scene is a realistic depiction of a cluttered bayou private investigator's office, exuding a Southern Gothic atmosphere with a lived-in and mysterious tone. The space is filled with weathered furniture and personal items, suggesting a long history within these walls. The office is situated within an aging brick building, with brick walls defining much of the interior. Numerous aquarium tanks are scattered throughout the space, each containing murky water and aquatic plants, contributing to the humid ambiance. Peeling paint is visible on various surfaces, particularly on the wooden trim around windows and doors, showcasing the building's age and the effects of the humid Louisiana air. Rain-streaked windows are present on all exterior walls, offering glimpses of cypress trees draped with Spanish moss, which surround the building. Filing cabinets and overflowing bookshelves line the walls, indicating extensive case files and research materials. The air is thick with the scent of damp ",
+  "author": "AI Video School",
+  "kind": "marble",
+  "source": "https://marble.worldlabs.ai/world/9e2ad9b2-69d1-4f7c-be57-d387f9ce34de",
+  "created": "2026-06-04T17:16:33+00:00",
+  "imported": "2026-11-30T08:23:47.987918+00:00",
+  "category": "Marble examples",
+  "image": "/api/studio/imports/marble/9e2ad9b2-69d1-4f7c-be57-d387f9ce34de/cover.jpg",
+  "environment": "/api/studio/imports/marble/9e2ad9b2-69d1-4f7c-be57-d387f9ce34de/environment.spz",
+  "original_prompt": "The scene is a realistic depiction of a cluttered bayou private investigator's office, exuding a Southern Gothic atmosphere with a lived-in and mysterious tone. The space is filled with weathered furniture and personal items, suggesting a long history within these walls. The office is situated within an aging brick building, with brick walls defining much of the interior. Numerous aquarium tanks are scattered throughout the space, each containing murky water and aquatic plants, contributing to the humid ambiance. Peeling paint is visible on various surfaces, particularly on the wooden trim around windows and doors, showcasing the building's age and the effects of the humid Louisiana air. Rain-streaked windows are present on all exterior walls, offering glimpses of cypress trees draped with Spanish moss, which surround the building. Filing cabinets and overflowing bookshelves line the walls, indicating extensive case files and research materials. The air is thick with the scent of damp earth and old paper, a characteristic of the swampy environment. A worn, leather armchair sits in a corner, its fabric faded from years of use, adjacent to a floor lamp casting a warm, localized glow. ",
+  "source_assets": {
+    "image": "https://cdn.marble.worldlabs.ai/9e2ad9b2-69d1-4f7c-be57-d387f9ce34de/1e746a30_image_prompt_sanitized.png",
+    "environment": "https://cdn.marble.worldlabs.ai/9e2ad9b2-69d1-4f7c-be57-d387f9ce34de/bbf24f4e-9c22-43e5-8b95-a30a22a61c35_ceramic_150k.spz"
+  },
+  "attribution": "Imported public example. Original creation remains credited to its Marble author."
+}

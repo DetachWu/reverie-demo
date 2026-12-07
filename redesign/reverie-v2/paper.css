@@ -1,0 +1,49 @@
+/* Ivory stone and graphite. The marble surface is revealed by pointer-local grazing light. */
+:root{color-scheme:light;--bg:#f8f5ee;--panel:#fffdf8;--ink:#36322c;--muted:#756e62;--line:#66543a24;--accent:#927a59}
+body{isolation:isolate}
+.paper-background{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:linear-gradient(112deg,#fffefa 0%,#f8f5ee 55%,#f0eadd 100%)}
+.paper-background canvas{display:block;width:100%;height:100%}
+.topbar{background:#faf8f0bd;border-color:var(--line);backdrop-filter:blur(18px)}
+.brand,.hero-heading h1{color:#39352e}
+.hero-heading{position:relative;perspective:1000px}
+.hero-heading h1{transform:perspective(1000px) rotateX(var(--title-rx,0deg)) rotateY(var(--title-ry,0deg)) translateY(var(--title-lift,0px));transform-origin:50% 55%;backface-visibility:hidden;text-shadow:0 var(--title-shadow-y,0px) var(--title-shadow-blur,0px) #69573e0b;will-change:transform}
+.hero-heading p,.upload-start p{color:#7a7062}
+.nav-item{color:#807667}.nav-item.active,.nav-item:hover{color:#302b24}.nav-item.active:after{background:#8e7859}
+.connection-dot{background:#aaa18f}.connection-dot.ready{background:#718163}
+.avatar{background:#e4dccb;color:#5d5140}
+.add-photo{border:1px solid #94836b65;background:#fffefa34;box-shadow:inset 0 1px 0 #ffffffd9,0 10px 35px #846d4504;color:#6b5c45;backdrop-filter:blur(2px)}
+.add-photo:hover{border-color:#8a7251b0;background:#fffdf8b3;box-shadow:0 12px 36px #846d4510}
+.workbench.dragging .add-photo{border-color:var(--accent);background:#fffdf8c9}
+.photo-surface{border-color:#9b8a7138;background:#ebe5da;box-shadow:0 24px 70px #65523616}
+.surface-button{background:#fffdf8d9;border-color:#6d583b2e;color:#544632}.surface-button:hover{background:#fffefa}
+.primary{background:#3c372f;color:#fffdf8;box-shadow:0 4px 12px #55432914}.primary:hover:not(:disabled){background:#62513d}
+.secondary{border-color:#8270564a;background:#fffdf839;color:#514738}.secondary:hover{background:#fffdf8a6}
+.icon-button:hover,.account-panel>button:hover{background:#8973540d;color:var(--ink)}
+.popover{background:#fffdf8f5;border-color:#8f7c5f32;box-shadow:0 20px 80px #5c48252b}
+input:not([type=checkbox]),select,textarea{background:#f6f2e9;border-color:#9a886b43;color:var(--ink)}
+input::placeholder,textarea::placeholder{color:#837766}select{color-scheme:light}input[type=checkbox]{accent-color:#8c7555}
+dialog{background:#fffdf8;border-color:#8f7c5f32;box-shadow:0 35px 130px #51402d38}
+dialog::backdrop{background:#8b806b47;backdrop-filter:blur(12px)}
+.recognition-image{background:#eee8dd}.recognition-image>img{box-shadow:0 16px 55px #725c3822}
+.recognition-loading{background:#f6f1e8d9}.recognition-loader,.recognition-loader:after{border-color:#9a8260}
+.object-row textarea{background:#f7f3eb}.asset-card{background:#f9f5ed;border-color:var(--line)}
+.asset-card-image{background:radial-gradient(ellipse at 50% 75%,#b6a1841f,transparent 70%)}
+.asset-card-image>img{filter:drop-shadow(0 12px 13px #69573926)}
+.status-chip{background:#f0e9dccf;color:#786a53}.status-chip.ready{background:#edf0e4;color:#56623d}
+.asset-card-error{color:#92523f}.asset-preview{background:#eee8df}.asset-sidebar>form>.primary{box-shadow:0 -10px 20px #fffdf8}
+.download-option:hover{background:#eee6d84f}.eyebrow{color:#847050}.world-card{border-color:#8f7c5f21;box-shadow:0 8px 24px #5f4a2812}
+.world-card-info strong{color:#fffdf8}.world-card-info span{color:#f0e8de}.world-card:after{background:linear-gradient(transparent 40%,#211b14bd)}
+.filters button.active{background:#e8dfd0a8;border-color:#ad997b56;color:#4d4130}
+.community-preview{background:#ebe5da}.memory-image-wrap{background:#e8e1d5;border-color:#8772553d;box-shadow:0 24px 65px #66523525}
+.wheel-orbit{border-color:#9b896a38}.wheel-card{background:#eee6d8;border-color:#a8977a5c;box-shadow:0 12px 32px #5f4a281c}
+.wheel-card.active{border-color:#927858;box-shadow:0 0 0 4px #9c815f12,0 16px 45px #5f4a2826}.wheel-hint{color:#857865}
+.world-busy{background:#f6f1e9e6}.portal-loader i{border-color:#99805e}
+.viewer-loading{background:#f2ece1a6;color:#5a4d39}.spinner{border-color:#9a876b42;border-top-color:#8d7250}
+.viewer-error{background:#f6f1e9f2;color:#786e5e}
+.signed-out{background:#faf7eff5}.toast{background:#fffdf9f7;color:#4f4434;border-color:#a58f6d45;box-shadow:0 10px 50px #5c482522}
+/* Model / world canvases retain their own lighting; controls remain legible over them. */
+.asset-preview .viewer-tools{color:#eee5d9}.asset-preview .viewer-tools .icon-button{color:#eee5d9;background:#3e342d55}
+@media(prefers-reduced-motion:reduce){.hero-heading h1{transform:none!important;text-shadow:none!important;will-change:auto}}
+html.reduce-motion .hero-heading h1{transform:none!important;text-shadow:none!important;will-change:auto}
+.marble-background{background:#f8f6f1}.marble-background canvas{display:block;width:100%;height:100%}.topbar{background:#fbf9f3ad}
+.memories-page .memory-stage{height:calc(100svh - 88px);min-height:530px}@media(max-width:760px){.memories-page .memory-stage{height:auto;padding-top:28px}}

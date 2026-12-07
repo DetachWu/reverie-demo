@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+.runtime/
+.venv/
+node_modules/
+models/
+projects/
+exports/
+__pycache__/
+*.pyc
+*.log
+.git/

@@ -1,0 +1,11 @@
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+numpy>=1.26,<3
+opencv-python-headless>=4.9,<6
+onnxruntime>=1.18,<2
+pillow>=10,<13
+trimesh>=4.5,<5
+requests>=2.31,<3
+python-dotenv>=1,<2
+OpenEXR>=3.3,<4
+scipy>=1.11,<2

@@ -1,0 +1,230 @@
+[
+  {
+    "id": "2c4393fe-e468-44de-9b75-b38401c2f41c",
+    "title": "Deserted Room with Mechanical Debris",
+    "description": "The scene is a highly realistic portrayal of an abandoned, sand-filled room, exuding a sense of mystery and desolation. The overall tone is one of stark neglect and decay, amplified by the dusty environment and worn machinery. The room is enclosed by rough-hewn brick walls, a portion of which has crumbled away, revealing a more uneven, earthen texture beneath. The ceiling, also constructed from similar bricks, suggests a subterranean or deeply embedded structure. A series of small, rectangular openings high on one wall allows shafts of bright, golden light to penetrate the gloom, creating dramatic rays that illuminate the swirling dust motes in the air. The floor is entirely covered in fine sand, forming dunes and drifts that partially engulf various pieces of discarded machinery and debris. On the right side of the room, a tall server rack, laden with wires and old electronic components, stands amidst the sand. To the left, several industrial machines with robotic arms and control pan",
+    "author": "hy j",
+    "kind": "marble",
+    "source": "https://marble.worldlabs.ai/world/2c4393fe-e468-44de-9b75-b38401c2f41c",
+    "created": "2026-08-06T15:34:04+00:00",
+    "imported": "2026-11-30T08:23:37.625876+00:00",
+    "category": "Marble examples",
+    "image": "/api/studio/imports/marble/2c4393fe-e468-44de-9b75-b38401c2f41c/cover.jpg",
+    "environment": "/api/studio/imports/marble/2c4393fe-e468-44de-9b75-b38401c2f41c/environment.spz",
+    "original_prompt": "The scene is a highly realistic portrayal of an abandoned, sand-filled room, exuding a sense of mystery and desolation. The overall tone is one of stark neglect and decay, amplified by the dusty environment and worn machinery. The room is enclosed by rough-hewn brick walls, a portion of which has crumbled away, revealing a more uneven, earthen texture beneath. The ceiling, also constructed from similar bricks, suggests a subterranean or deeply embedded structure. A series of small, rectangular openings high on one wall allows shafts of bright, golden light to penetrate the gloom, creating dramatic rays that illuminate the swirling dust motes in the air. The floor is entirely covered in fine sand, forming dunes and drifts that partially engulf various pieces of discarded machinery and debris. On the right side of the room, a tall server rack, laden with wires and old electronic components, stands amidst the sand. To the left, several industrial machines with robotic arms and control panels lie partially buried in the sand. Scattered tools and metallic fragments are visible across the sandy floor, indicating previous activity now long ceased. A lone, simple wooden chair stands in the center of the room, facing the wall with the light-emitting openings, drawing attention to the starkness of the space. The brick walls extend around the entire perimeter, continuing the rugged, excavated aesthetic. The sand dunes undulate consistently across the floor, suggesting a uniform environment outside the visible area. ",
+    "source_assets": {
+      "image": "https://cdn.marble.worldlabs.ai/2c4393fe-e468-44de-9b75-b38401c2f41c/d115fa81_image_prompt_sanitized.png",
+      "environment": "https://cdn.marble.worldlabs.ai/2c4393fe-e468-44de-9b75-b38401c2f41c/cdceba19-5a0c-47cf-b57b-ced86d1a3c1f_ceramic_150k.spz"
+    },
+    "attribution": "Imported public example. Original creation remains credited to its Marble author."
+  },
+  {
+    "id": "071b2fb3-b991-4b10-af16-96b2a4abe1f7",
+    "title": "Abstract Mountain Lake Sunset",
+    "description": "The scene is a dreamlike, realistic landscape, characterized by soft, ethereal lighting and an abstract quality that blurs the line between the tangible and the imaginative. The overall tone is serene and contemplative, evoking a sense of wonder and otherworldliness. A vast lake, reflecting the vibrant hues of a sunset sky, stretches across the central expanse of the scene, its surface a mirror to the heavens. Around the lake, a dense forest of evergreen trees rises, their dark forms silhouetted against the colorful horizon. Towering, jagged mountains form a majestic backdrop, their peaks catching the last rays of sunlight, creating a dramatic contrast with the deepening twilight. The foreground features a gentle slope covered in tall grasses and wildflowers, with a winding path leading deeper into the forested area. Two bright, star-like celestial bodies are prominent in the sky, their light reflecting on the tranquil water below, enhancing the abstract nature of the environment. The ",
+    "author": "Davi Perim Bressamini",
+    "kind": "marble",
+    "source": "https://marble.worldlabs.ai/world/071b2fb3-b991-4b10-af16-96b2a4abe1f7",
+    "created": "2026-08-06T14:53:16+00:00",
+    "imported": "2026-11-30T08:23:37.882639+00:00",
+    "category": "Marble examples",
+    "image": "/api/studio/imports/marble/071b2fb3-b991-4b10-af16-96b2a4abe1f7/cover.jpg",
+    "environment": "/api/studio/imports/marble/071b2fb3-b991-4b10-af16-96b2a4abe1f7/environment.spz",
+    "original_prompt": "The scene is a dreamlike, realistic landscape, characterized by soft, ethereal lighting and an abstract quality that blurs the line between the tangible and the imaginative. The overall tone is serene and contemplative, evoking a sense of wonder and otherworldliness. A vast lake, reflecting the vibrant hues of a sunset sky, stretches across the central expanse of the scene, its surface a mirror to the heavens. Around the lake, a dense forest of evergreen trees rises, their dark forms silhouetted against the colorful horizon. Towering, jagged mountains form a majestic backdrop, their peaks catching the last rays of sunlight, creating a dramatic contrast with the deepening twilight. The foreground features a gentle slope covered in tall grasses and wildflowers, with a winding path leading deeper into the forested area. Two bright, star-like celestial bodies are prominent in the sky, their light reflecting on the tranquil water below, enhancing the abstract nature of the environment. The world is becoming more abstract, and this scene exemplifies that shift. The path continues its winding trajectory around the lake, disappearing into the dense foliage on the far side, inviting further exploration. The mountain range extends beyond the visible frame, suggesting a vast, untamed wilderness surrounding the tranquil waters. Clusters of wildflowers, predominantly purple, dot the grassy areas along the path, adding touches of color to the verdant landscape. The trees on the opposite shore are equally dense, creating an unbroken line of dark green against the distant mountains. ",
+    "source_assets": {
+      "image": "https://cdn.marble.worldlabs.ai/071b2fb3-b991-4b10-af16-96b2a4abe1f7/7912e7ce_image_prompt_sanitized.png",
+      "environment": "https://cdn.marble.worldlabs.ai/071b2fb3-b991-4b10-af16-96b2a4abe1f7/fb964193-2c78-40a2-b060-deabdf7848ba_ceramic_150k.spz"
+    },
+    "attribution": "Imported public example. Original creation remains credited to its Marble author."
+  },
+  {
+    "id": "a10e86fa-7e76-4a46-9bd7-85251bd200b1",
+    "title": "Elegant Grand Office Study Room",
+    "description": "The scene is an opulent, classic office or study room, rendered in a highly realistic style with an antique and sophisticated tone, exuding an air of quiet grandeur and intellectual pursuits. The room is enveloped in rich, dark red wallpaper that ascends to an ornate, gold-trimmed ceiling, contrasting with the warm, herringbone parquet flooring. A large, circular mahogany desk occupies the central space of the room, meticulously organized with documents, writing implements, and a small, illuminated lamp, indicating a space of diligent work. Plush, red leather armchairs are positioned around the desk, suggesting a setting for intimate discussions or focused study. Along the right wall, a lavish red chaise lounge with carved wooden accents invites repose, nestled beside a tall, dark wooden cabinet that houses numerous small drawers, indicative of a vast collection of papers or artifacts. A grand window with heavy, dark red drapes overlooks a serene, classical courtyard with manicured tre",
+    "author": "USA Geri",
+    "kind": "marble",
+    "source": "https://marble.worldlabs.ai/world/a10e86fa-7e76-4a46-9bd7-85251bd200b1",
+    "created": "2026-08-06T11:51:08+00:00",
+    "imported": "2026-11-30T08:23:39.490692+00:00",
+    "category": "Marble examples",
+    "image": "/api/studio/imports/marble/a10e86fa-7e76-4a46-9bd7-85251bd200b1/cover.jpg",
+    "environment": "/api/studio/imports/marble/a10e86fa-7e76-4a46-9bd7-85251bd200b1/environment.spz",
+    "original_prompt": "The scene is an opulent, classic office or study room, rendered in a highly realistic style with an antique and sophisticated tone, exuding an air of quiet grandeur and intellectual pursuits. The room is enveloped in rich, dark red wallpaper that ascends to an ornate, gold-trimmed ceiling, contrasting with the warm, herringbone parquet flooring. A large, circular mahogany desk occupies the central space of the room, meticulously organized with documents, writing implements, and a small, illuminated lamp, indicating a space of diligent work. Plush, red leather armchairs are positioned around the desk, suggesting a setting for intimate discussions or focused study. Along the right wall, a lavish red chaise lounge with carved wooden accents invites repose, nestled beside a tall, dark wooden cabinet that houses numerous small drawers, indicative of a vast collection of papers or artifacts. A grand window with heavy, dark red drapes overlooks a serene, classical courtyard with manicured trees and stone buildings, allowing ample natural light to flood the room. The left side of the room features a dark grand piano, suggesting a space for cultural enrichment, accompanied by a classical statue standing guard. The walls are adorned with various paintings and mirrors in gilded frames, adding to the room’s historical elegance. The lighting emanates from several wall sconces and a central ceiling chandelier, casting a warm, inviting glow throughout the space. An open doorway on the left leads into an adjoining room, hinting at a larger, similarly styled residence. ",
+    "source_assets": {
+      "image": "https://cdn.marble.worldlabs.ai/a10e86fa-7e76-4a46-9bd7-85251bd200b1/7023548e_image_prompt_sanitized.png",
+      "environment": "https://cdn.marble.worldlabs.ai/a10e86fa-7e76-4a46-9bd7-85251bd200b1/24042d5d-8b3d-4b63-80f7-29ada7ff90f1_ceramic_150k.spz"
+    },
+    "attribution": "Imported public example. Original creation remains credited to its Marble author."
+  },
+  {
+    "id": "793b892f-319d-4c19-ad5a-c804a3e0e8b6",
+    "title": "Eagle's Nest Mountain Retreat",
+    "description": "The scene is a high-altitude mountain retreat, depicted in a realistic style with a sense of isolation and grandeur. The overall tone is awe-inspiring and serene, emphasizing the vastness of nature and a hidden, ancient dwelling. A large cave entrance, framed by white and golden feathers and scattered broken eggshells, is carved into the cliff face, suggesting a nesting site for a giant bird or mythical creature. Inside the cave, a warm fire glows, indicating habitation. The ground leading to the cave is covered with fragments of eggshells and white feathers, creating a path. To the right of the cave entrance, a cairn of stacked stones stands tall, acting as a marker or a sign of passage. The cliff path, made of rugged, light-colored stones, snakes along the mountain edge, lined by numerous smaller cairns and more feathers, guiding the way. The pathway extends towards a breathtaking panorama of mountains and a valley filled with a sea of clouds, with the tops of distant peaks breaking ",
+    "author": "Marcus Thompson",
+    "kind": "marble",
+    "source": "https://marble.worldlabs.ai/world/793b892f-319d-4c19-ad5a-c804a3e0e8b6",
+    "created": "2026-08-06T08:55:58+00:00",
+    "imported": "2026-11-30T08:23:42.173795+00:00",
+    "category": "Marble examples",
+    "image": "/api/studio/imports/marble/793b892f-319d-4c19-ad5a-c804a3e0e8b6/cover.jpg",
+    "environment": "/api/studio/imports/marble/793b892f-319d-4c19-ad5a-c804a3e0e8b6/environment.spz",
+    "original_prompt": "The scene is a high-altitude mountain retreat, depicted in a realistic style with a sense of isolation and grandeur. The overall tone is awe-inspiring and serene, emphasizing the vastness of nature and a hidden, ancient dwelling. A large cave entrance, framed by white and golden feathers and scattered broken eggshells, is carved into the cliff face, suggesting a nesting site for a giant bird or mythical creature. Inside the cave, a warm fire glows, indicating habitation. The ground leading to the cave is covered with fragments of eggshells and white feathers, creating a path. To the right of the cave entrance, a cairn of stacked stones stands tall, acting as a marker or a sign of passage. The cliff path, made of rugged, light-colored stones, snakes along the mountain edge, lined by numerous smaller cairns and more feathers, guiding the way. The pathway extends towards a breathtaking panorama of mountains and a valley filled with a sea of clouds, with the tops of distant peaks breaking through the mist. The valley below features a winding river, carving its way through the landscape, visible through the clouds. Along the cliff face, a collection of human-made objects, including a metal spoon, buckles, and rings, are nestled in a crevice, perhaps offerings or lost items. Further along the path, an intact nest, woven from sticks and twigs, contains a single, large, pale egg, surrounded by more feathers and eggshell fragments. The mountain range extends all around, providing a dramatic backdrop to this remote dwelling. ",
+    "source_assets": {
+      "image": "https://cdn.marble.worldlabs.ai/793b892f-319d-4c19-ad5a-c804a3e0e8b6/3f68ca41_multi-image_prompt_sanitized.png",
+      "environment": "https://cdn.marble.worldlabs.ai/793b892f-319d-4c19-ad5a-c804a3e0e8b6/ae37c9d3-06d9-443e-96d9-8963da2898c1_ceramic_150k.spz"
+    },
+    "attribution": "Imported public example. Original creation remains credited to its Marble author."
+  },
+  {
+    "id": "ba077656-2cde-46a0-96aa-daebabdf3951",
+    "title": "Great Wall Sunset Majesty",
+    "description": "The scene is a photorealistic 3D rendition of the Great Wall, captured with a cinematic style and imbued with a majestic, awe-inspiring tone. The overall atmosphere evokes a sense of ancient grandeur and natural splendor at sunset. A short, straight, and unobstructed segment of the Great Wall extends directly from the viewer's current position, leading to a large, prominent gatehouse/watchtower. The watchtower serves as a crucial transition point for another segment of the world, suggesting the vast expanse of the wall continues beyond. The wall and watchtower are constructed from realistic gray-brown stone bricks, featuring symmetrical battlements along their edges. The walkway on top of the wall is clean and clear, inviting passage. Warm, golden sunset lighting bathes the entire scene, casting a radiant orange glow across the sky. Layered mountain ranges, draped in lush green foliage, recede into the distance, partially obscured by a soft sea of clouds that blankets the valleys. The ",
+    "author": "Qleap",
+    "kind": "marble",
+    "source": "https://marble.worldlabs.ai/world/ba077656-2cde-46a0-96aa-daebabdf3951",
+    "created": "2026-08-06T06:54:05+00:00",
+    "imported": "2026-11-30T08:23:42.651955+00:00",
+    "category": "Marble examples",
+    "image": "/api/studio/imports/marble/ba077656-2cde-46a0-96aa-daebabdf3951/cover.jpg",
+    "environment": "/api/studio/imports/marble/ba077656-2cde-46a0-96aa-daebabdf3951/environment.spz",
+    "original_prompt": "The scene is a photorealistic 3D rendition of the Great Wall, captured with a cinematic style and imbued with a majestic, awe-inspiring tone. The overall atmosphere evokes a sense of ancient grandeur and natural splendor at sunset. A short, straight, and unobstructed segment of the Great Wall extends directly from the viewer's current position, leading to a large, prominent gatehouse/watchtower. The watchtower serves as a crucial transition point for another segment of the world, suggesting the vast expanse of the wall continues beyond. The wall and watchtower are constructed from realistic gray-brown stone bricks, featuring symmetrical battlements along their edges. The walkway on top of the wall is clean and clear, inviting passage. Warm, golden sunset lighting bathes the entire scene, casting a radiant orange glow across the sky. Layered mountain ranges, draped in lush green foliage, recede into the distance, partially obscured by a soft sea of clouds that blankets the valleys. The wall stretches for a short, compact distance before meeting the imposing structure of the watchtower, which dominates the midground. The layered mountains form a continuous panorama, with the sea of clouds weaving through their peaks and valleys, extending indefinitely in all directions. The watchtower is centrally positioned, acting as a focal point for the visible and unseen portions of the wall. ",
+    "source_assets": {
+      "image": "https://cdn.marble.worldlabs.ai/ba077656-2cde-46a0-96aa-daebabdf3951/5bd588fb_image_prompt_sanitized.png",
+      "environment": "https://cdn.marble.worldlabs.ai/ba077656-2cde-46a0-96aa-daebabdf3951/3d71d118-d5b5-4a70-aab6-e0cd271906d0_ceramic_150k.spz"
+    },
+    "attribution": "Imported public example. Original creation remains credited to its Marble author."
+  },
+  {
+    "id": "8a62c661-aaf2-41fe-a980-f9bef671dcea",
+    "title": "Bustling Ancient Marketplace Street",
+    "description": "The scene is a lively ancient marketplace street, rendered in a realistic style, exuding an inviting and warm atmosphere under the bright sunlight. The overall tone is one of industrious activity and daily commerce, with a strong sense of a historical setting. The street is unpaved, made of packed dirt with visible tire tracks or cart ruts, indicating frequent passage. Buildings constructed from light brown adobe or mud brick line both sides of the thoroughfare, their facades adorned with various items for sale or household decorations. On the left side, a large, rounded oven with a chimney emits smoke, signifying an active bakery or pottery workshop, surrounded by shelves and tables laden with numerous terracotta pots, bowls, and large jars. Opposite, on the right side, multiple stalls with wooden tables are filled with baskets overflowing with baked goods, predominantly loaves of bread, suggesting a bustling bakery or market. Overhead, clotheslines are stretched between buildings, di",
+    "author": "Eslam Shamy",
+    "kind": "marble",
+    "source": "https://marble.worldlabs.ai/world/8a62c661-aaf2-41fe-a980-f9bef671dcea",
+    "created": "2026-07-08T18:30:35+00:00",
+    "imported": "2026-11-30T08:23:44.099932+00:00",
+    "category": "Marble examples",
+    "image": "/api/studio/imports/marble/8a62c661-aaf2-41fe-a980-f9bef671dcea/cover.jpg",
+    "environment": "/api/studio/imports/marble/8a62c661-aaf2-41fe-a980-f9bef671dcea/environment.spz",
+    "original_prompt": "The scene is a lively ancient marketplace street, rendered in a realistic style, exuding an inviting and warm atmosphere under the bright sunlight. The overall tone is one of industrious activity and daily commerce, with a strong sense of a historical setting. The street is unpaved, made of packed dirt with visible tire tracks or cart ruts, indicating frequent passage. Buildings constructed from light brown adobe or mud brick line both sides of the thoroughfare, their facades adorned with various items for sale or household decorations. On the left side, a large, rounded oven with a chimney emits smoke, signifying an active bakery or pottery workshop, surrounded by shelves and tables laden with numerous terracotta pots, bowls, and large jars. Opposite, on the right side, multiple stalls with wooden tables are filled with baskets overflowing with baked goods, predominantly loaves of bread, suggesting a bustling bakery or market. Overhead, clotheslines are stretched between buildings, displaying fabrics or laundry, and awnings provide shade for some of the market stalls. Further down the street, the sun's rays pierce through the narrow opening between the buildings, casting dramatic highlights and shadows. The left side of the street features a large, tall wooden shelving unit holding various sizes of ceramic pots and dishes, positioned next to a wooden table with more pottery. The large oven stands prominently beside the table, with smaller pots placed on its flat top surface. Baskets filled with other items are positioned near the oven's base, beside more large ceramic jars. The right side of the street is lined with several wooden tables displaying woven baskets filled with bread under retractable awnings. The buildings extend into the distance, narrowing the street, creating a tunnel-like effect from the sunlight. ",
+    "source_assets": {
+      "image": "https://cdn.marble.worldlabs.ai/8a62c661-aaf2-41fe-a980-f9bef671dcea/04f9ce74_image_prompt_sanitized.png",
+      "environment": "https://cdn.marble.worldlabs.ai/8a62c661-aaf2-41fe-a980-f9bef671dcea/065fa371-7299-45d0-b63a-9511d365c4eb_ceramic_150k.spz"
+    },
+    "attribution": "Imported public example. Original creation remains credited to its Marble author."
+  },
+  {
+    "id": "6425f0fd-fed4-4569-9d92-1ea90f5627d0",
+    "title": "Lisbon Tram through Cobbled Streets",
+    "description": "The scene is a vibrant city street in Lisbon, rendered with an animated, painterly style, evoking a charming and picturesque atmosphere during a warm sunset. The overall tone is inviting and nostalgic, depicting a lively urban landscape bathed in soft, golden light. A classic yellow tram, its headlights gleaming, navigates a winding cobblestone street, its tracks guiding it uphill. The street is lined with multi-story buildings, their facades painted in various cheerful colors such as blue, red, and yellow, each adorned with balconies and windows. Many buildings feature traditional Portuguese tiles, adding intricate patterns and a distinct cultural touch to the architecture. Stores and cafes occupy the ground floors, some with awnings extended over outdoor seating areas where potted plants add splashes of greenery. In the background, hills rise, densely packed with more white and pastel-colored buildings, culminating in a distant bridge that spans a river under a dramatic sky filled wi",
+    "author": "Aaron Smith",
+    "kind": "marble",
+    "source": "https://marble.worldlabs.ai/world/6425f0fd-fed4-4569-9d92-1ea90f5627d0",
+    "created": "2026-06-17T05:41:30+00:00",
+    "imported": "2026-11-30T08:23:46.040009+00:00",
+    "category": "Marble examples",
+    "image": "/api/studio/imports/marble/6425f0fd-fed4-4569-9d92-1ea90f5627d0/cover.jpg",
+    "environment": "/api/studio/imports/marble/6425f0fd-fed4-4569-9d92-1ea90f5627d0/environment.spz",
+    "original_prompt": "The scene is a vibrant city street in Lisbon, rendered with an animated, painterly style, evoking a charming and picturesque atmosphere during a warm sunset. The overall tone is inviting and nostalgic, depicting a lively urban landscape bathed in soft, golden light. A classic yellow tram, its headlights gleaming, navigates a winding cobblestone street, its tracks guiding it uphill. The street is lined with multi-story buildings, their facades painted in various cheerful colors such as blue, red, and yellow, each adorned with balconies and windows. Many buildings feature traditional Portuguese tiles, adding intricate patterns and a distinct cultural touch to the architecture. Stores and cafes occupy the ground floors, some with awnings extended over outdoor seating areas where potted plants add splashes of greenery. In the background, hills rise, densely packed with more white and pastel-colored buildings, culminating in a distant bridge that spans a river under a dramatic sky filled with scattered clouds. Street lamps with ornate ironwork are strategically placed along the thoroughfare, illuminating the path as evening approaches. Power lines for the tram crisscross overhead, adding to the urban complexity. The blue building on the left has laundry hanging from one of its balconies, while the red and yellow buildings on the right showcase wrought iron balconies with potted plants. The yellow tram proceeds up the hill, following the curvature of the cobblestone street. The numerous buildings ascend the distant hills, creating a layered effect. ",
+    "source_assets": {
+      "image": "https://cdn.marble.worldlabs.ai/6425f0fd-fed4-4569-9d92-1ea90f5627d0/73f8c8c9_image_prompt_sanitized.png",
+      "environment": "https://cdn.marble.worldlabs.ai/6425f0fd-fed4-4569-9d92-1ea90f5627d0/9b5f70c7-36d4-4161-9ceb-030c71c3def2_ceramic_150k.spz"
+    },
+    "attribution": "Imported public example. Original creation remains credited to its Marble author."
+  },
+  {
+    "id": "d113b1c8-728b-49a2-a88c-d4ad13a4bffb",
+    "title": "Cozy Sunlit Study Bedroom",
+    "description": "The scene is a cozy and personal study-bedroom, rendered in a realistic style with a warm, inviting tone. The room is bathed in soft, natural light, creating a comfortable and lived-in atmosphere. The bed, adorned with a white duvet and a green blanket, occupies the right side of the room, positioned beside a wooden bookshelf filled with various books and decorative items. A small wooden side table with shelves and a basket sits beside the bed. On the opposite side of the room, a wooden ladder-style bookshelf holds an assortment of books, plush toys, and personal mementos. A desk crafted from light wood extends across the far wall, centered beneath a window that overlooks lush greenery, suggesting a tranquil outdoor environment. A brown office chair with black wheels is placed in front of the desk, accompanied by a computer monitor, a desk lamp, and other study essentials. The walls are adorned with an eclectic collection of art, photographs, and clippings, creating a personalized gall",
+    "author": "Kelly Lin",
+    "kind": "marble",
+    "source": "https://marble.worldlabs.ai/world/d113b1c8-728b-49a2-a88c-d4ad13a4bffb",
+    "created": "2026-06-04T18:18:57+00:00",
+    "imported": "2026-11-30T08:23:47.776350+00:00",
+    "category": "Marble examples",
+    "image": "/api/studio/imports/marble/d113b1c8-728b-49a2-a88c-d4ad13a4bffb/cover.jpg",
+    "environment": "/api/studio/imports/marble/d113b1c8-728b-49a2-a88c-d4ad13a4bffb/environment.spz",
+    "original_prompt": "The scene is a cozy and personal study-bedroom, rendered in a realistic style with a warm, inviting tone. The room is bathed in soft, natural light, creating a comfortable and lived-in atmosphere. The bed, adorned with a white duvet and a green blanket, occupies the right side of the room, positioned beside a wooden bookshelf filled with various books and decorative items. A small wooden side table with shelves and a basket sits beside the bed. On the opposite side of the room, a wooden ladder-style bookshelf holds an assortment of books, plush toys, and personal mementos. A desk crafted from light wood extends across the far wall, centered beneath a window that overlooks lush greenery, suggesting a tranquil outdoor environment. A brown office chair with black wheels is placed in front of the desk, accompanied by a computer monitor, a desk lamp, and other study essentials. The walls are adorned with an eclectic collection of art, photographs, and clippings, creating a personalized gallery effect. A window-mounted air conditioner is visible above a smaller wooden shelf filled with books and various items, situated to the left of the main desk area. The floor is made of light wood, with a small, light-colored rug positioned near the bed, and a purple yoga mat partially visible in the foreground. A potted plant sits on the floor near the ladder bookshelf, adding a touch of nature to the interior. ",
+    "source_assets": {
+      "image": "https://cdn.marble.worldlabs.ai/d113b1c8-728b-49a2-a88c-d4ad13a4bffb/665e491c_image_prompt_sanitized.png",
+      "environment": "https://cdn.marble.worldlabs.ai/d113b1c8-728b-49a2-a88c-d4ad13a4bffb/a53735e4-fa06-4a80-95e0-a20c6b28c843_ceramic_150k.spz"
+    },
+    "attribution": "Imported public example. Original creation remains credited to its Marble author."
+  },
+  {
+    "id": "9e2ad9b2-69d1-4f7c-be57-d387f9ce34de",
+    "title": "Bayou Private Investigator's Office",
+    "description": "The scene is a realistic depiction of a cluttered bayou private investigator's office, exuding a Southern Gothic atmosphere with a lived-in and mysterious tone. The space is filled with weathered furniture and personal items, suggesting a long history within these walls. The office is situated within an aging brick building, with brick walls defining much of the interior. Numerous aquarium tanks are scattered throughout the space, each containing murky water and aquatic plants, contributing to the humid ambiance. Peeling paint is visible on various surfaces, particularly on the wooden trim around windows and doors, showcasing the building's age and the effects of the humid Louisiana air. Rain-streaked windows are present on all exterior walls, offering glimpses of cypress trees draped with Spanish moss, which surround the building. Filing cabinets and overflowing bookshelves line the walls, indicating extensive case files and research materials. The air is thick with the scent of damp ",
+    "author": "AI Video School",
+    "kind": "marble",
+    "source": "https://marble.worldlabs.ai/world/9e2ad9b2-69d1-4f7c-be57-d387f9ce34de",
+    "created": "2026-06-04T17:16:33+00:00",
+    "imported": "2026-11-30T08:23:47.987918+00:00",
+    "category": "Marble examples",
+    "image": "/api/studio/imports/marble/9e2ad9b2-69d1-4f7c-be57-d387f9ce34de/cover.jpg",
+    "environment": "/api/studio/imports/marble/9e2ad9b2-69d1-4f7c-be57-d387f9ce34de/environment.spz",
+    "original_prompt": "The scene is a realistic depiction of a cluttered bayou private investigator's office, exuding a Southern Gothic atmosphere with a lived-in and mysterious tone. The space is filled with weathered furniture and personal items, suggesting a long history within these walls. The office is situated within an aging brick building, with brick walls defining much of the interior. Numerous aquarium tanks are scattered throughout the space, each containing murky water and aquatic plants, contributing to the humid ambiance. Peeling paint is visible on various surfaces, particularly on the wooden trim around windows and doors, showcasing the building's age and the effects of the humid Louisiana air. Rain-streaked windows are present on all exterior walls, offering glimpses of cypress trees draped with Spanish moss, which surround the building. Filing cabinets and overflowing bookshelves line the walls, indicating extensive case files and research materials. The air is thick with the scent of damp earth and old paper, a characteristic of the swampy environment. A worn, leather armchair sits in a corner, its fabric faded from years of use, adjacent to a floor lamp casting a warm, localized glow. ",
+    "source_assets": {
+      "image": "https://cdn.marble.worldlabs.ai/9e2ad9b2-69d1-4f7c-be57-d387f9ce34de/1e746a30_image_prompt_sanitized.png",
+      "environment": "https://cdn.marble.worldlabs.ai/9e2ad9b2-69d1-4f7c-be57-d387f9ce34de/bbf24f4e-9c22-43e5-8b95-a30a22a61c35_ceramic_150k.spz"
+    },
+    "attribution": "Imported public example. Original creation remains credited to its Marble author."
+  },
+  {
+    "id": "889a5974-c395-4a6a-a401-e2d6aec4f12b",
+    "title": "Futuristic Space Station Interior",
+    "description": "The scene is a futuristic space station interior, presented in a highly detailed and realistic style, evoking a sense of advanced technology and functional design. The overall tone is one of industriousness and sophisticated utility, with a focus on scientific exploration or operational control. The space station is meticulously designed with modular panels and various integrated systems, featuring numerous screens displaying complex data, readouts, and vivid imagery of mountain landscapes. A comfortable, ergonomic office chair with a ribbed backrest and armrests, upholstered in a cream-colored material, is centrally positioned at a workstation. The workstation is an L-shaped desk made of light-colored, durable composite material, covered with an array of monitors, keyboards, and scientific instruments, including a microscope and various control panels with buttons and switches. To the left of the chair, several stacked modules house additional computer equipment, with wires and cables",
+    "author": "Lucas Benites",
+    "kind": "marble",
+    "source": "https://marble.worldlabs.ai/world/889a5974-c395-4a6a-a401-e2d6aec4f12b",
+    "created": "2026-05-28T04:55:50+00:00",
+    "imported": "2026-11-30T08:23:50.707235+00:00",
+    "category": "Marble examples",
+    "image": "/api/studio/imports/marble/889a5974-c395-4a6a-a401-e2d6aec4f12b/cover.jpg",
+    "environment": "/api/studio/imports/marble/889a5974-c395-4a6a-a401-e2d6aec4f12b/environment.spz",
+    "original_prompt": "The scene is a futuristic space station interior, presented in a highly detailed and realistic style, evoking a sense of advanced technology and functional design. The overall tone is one of industriousness and sophisticated utility, with a focus on scientific exploration or operational control. The space station is meticulously designed with modular panels and various integrated systems, featuring numerous screens displaying complex data, readouts, and vivid imagery of mountain landscapes. A comfortable, ergonomic office chair with a ribbed backrest and armrests, upholstered in a cream-colored material, is centrally positioned at a workstation. The workstation is an L-shaped desk made of light-colored, durable composite material, covered with an array of monitors, keyboards, and scientific instruments, including a microscope and various control panels with buttons and switches. To the left of the chair, several stacked modules house additional computer equipment, with wires and cables neatly routed along the walls and ceilings. Above the workstation, overhead compartments and ventilation systems are integrated into the ceiling, along with strip lighting that illuminates the workspace. To the right, the scene transitions into a corridor or living quarters, characterized by white padded walls, exposed orange piping, and additional equipment secured to the bulkheads. This area includes circular hatches or portholes, suggesting access to other modules or views of space, and neatly stowed sleeping bags or cushions. The flooring throughout the space is a utilitarian gray with visible seams and access panels, consistent with a spacecraft environment. ",
+    "source_assets": {
+      "image": "https://cdn.marble.worldlabs.ai/889a5974-c395-4a6a-a401-e2d6aec4f12b/65d5b149_multi-image_prompt_sanitized.png",
+      "environment": "https://cdn.marble.worldlabs.ai/889a5974-c395-4a6a-a401-e2d6aec4f12b/ae4e053e-7734-47e6-a4d7-26209d5a65a1_ceramic_150k.spz"
+    },
+    "attribution": "Imported public example. Original creation remains credited to its Marble author."
+  },
+  {
+    "id": "110e1b47-2f76-40e9-b256-3e1b3464584c",
+    "title": "Coastal Village Mountain Paradise",
+    "description": "The scene is a vibrant, cartoon-style coastal village nestled among majestic mountains, exuding a cheerful and idyllic atmosphere. The overall tone is one of peaceful serenity, with clear blue waters and lush greenery creating a picturesque setting. Towering, snow-capped mountains dominate the backdrop, their rugged peaks contrasting with the smooth, cascading waterfalls that tumble into a verdant forest. A winding river, fed by the waterfalls, flows through the forest and empties into the turquoise bay. Numerous small, colorful houses with red and blue roofs are clustered along the coastline, suggesting a close-knit community. Several wooden docks extend into the calm waters, where small boats are moored, hinting at a bustling, yet relaxed, maritime life. A prominent red and white lighthouse stands on a small island, guiding ships into the harbor. Sandy beaches, dotted with palm trees and sun umbrellas, invite relaxation and leisure. The sparkling sea is dotted with various boats, inc",
+    "author": "mz elecom",
+    "kind": "marble",
+    "source": "https://marble.worldlabs.ai/world/110e1b47-2f76-40e9-b256-3e1b3464584c",
+    "created": "2026-05-28T02:30:38+00:00",
+    "imported": "2026-11-30T08:23:51.416926+00:00",
+    "category": "Marble examples",
+    "image": "/api/studio/imports/marble/110e1b47-2f76-40e9-b256-3e1b3464584c/cover.jpg",
+    "environment": "/api/studio/imports/marble/110e1b47-2f76-40e9-b256-3e1b3464584c/environment.spz",
+    "original_prompt": "The scene is a vibrant, cartoon-style coastal village nestled among majestic mountains, exuding a cheerful and idyllic atmosphere. The overall tone is one of peaceful serenity, with clear blue waters and lush greenery creating a picturesque setting. Towering, snow-capped mountains dominate the backdrop, their rugged peaks contrasting with the smooth, cascading waterfalls that tumble into a verdant forest. A winding river, fed by the waterfalls, flows through the forest and empties into the turquoise bay. Numerous small, colorful houses with red and blue roofs are clustered along the coastline, suggesting a close-knit community. Several wooden docks extend into the calm waters, where small boats are moored, hinting at a bustling, yet relaxed, maritime life. A prominent red and white lighthouse stands on a small island, guiding ships into the harbor. Sandy beaches, dotted with palm trees and sun umbrellas, invite relaxation and leisure. The sparkling sea is dotted with various boats, including a large sailing ship with billowing white sails and smaller motorboats. The landscape extends further, revealing more islands in the distance, indicating a vast and inviting seascape. The large sailing ship with white sails is positioned in the mid-ground, heading towards the open sea, while smaller motorboats are closer to the docks and beach. ",
+    "source_assets": {
+      "image": "https://cdn.marble.worldlabs.ai/110e1b47-2f76-40e9-b256-3e1b3464584c/8949ed9a_image_prompt_sanitized.png",
+      "environment": "https://cdn.marble.worldlabs.ai/110e1b47-2f76-40e9-b256-3e1b3464584c/d49d54db-099e-42d2-8a0b-3ca04190be13_ceramic_150k.spz"
+    },
+    "attribution": "Imported public example. Original creation remains credited to its Marble author."
+  },
+  {
+    "id": "7391f97b-8290-4f71-9f17-ffbdcd3a00e5",
+    "title": "Vintage Music Bar Interior",
+    "description": "The scene is a photorealistic, cinematic interior of a 1960s American neighborhood music bar, emanating a warm, lived-in atmosphere with a muted, vintage color palette. The long rectangular floor plan provides clear sightlines throughout the space. The left side of the room features a dark wooden bar counter, extending into the unseen area, equipped with vintage liquor shelves, old beer taps, and glass racks behind it, all softly illuminated by warm backlights. Numerous worn leather bar stools line the entirety of the bar counter. Along the right wall, wooden booths with aged red vinyl seats continue to stretch, creating additional seating with ample walking space between tables. In the far corner of the room, a small raised live music stage hosts a vintage microphone stand, an upright piano, a drum kit, and a guitar amplifier, all bathed under a single overhead spotlight, integrated naturally into the bar's ambiance. The entire environment is characterized by dark wood wall paneling, ",
+    "author": "Ryo Kojima",
+    "kind": "marble",
+    "source": "https://marble.worldlabs.ai/world/7391f97b-8290-4f71-9f17-ffbdcd3a00e5",
+    "created": "2026-05-21T04:25:41+00:00",
+    "imported": "2026-11-30T08:23:52.026874+00:00",
+    "category": "Marble examples",
+    "image": "/api/studio/imports/marble/7391f97b-8290-4f71-9f17-ffbdcd3a00e5/cover.jpg",
+    "environment": "/api/studio/imports/marble/7391f97b-8290-4f71-9f17-ffbdcd3a00e5/environment.spz",
+    "original_prompt": "The scene is a photorealistic, cinematic interior of a 1960s American neighborhood music bar, emanating a warm, lived-in atmosphere with a muted, vintage color palette. The long rectangular floor plan provides clear sightlines throughout the space. The left side of the room features a dark wooden bar counter, extending into the unseen area, equipped with vintage liquor shelves, old beer taps, and glass racks behind it, all softly illuminated by warm backlights. Numerous worn leather bar stools line the entirety of the bar counter. Along the right wall, wooden booths with aged red vinyl seats continue to stretch, creating additional seating with ample walking space between tables. In the far corner of the room, a small raised live music stage hosts a vintage microphone stand, an upright piano, a drum kit, and a guitar amplifier, all bathed under a single overhead spotlight, integrated naturally into the bar's ambiance. The entire environment is characterized by dark wood wall paneling, exposed brick sections, a low ceiling with sturdy wooden beams, and walls adorned with vintage framed photographs, faded jazz and blues posters, and old neon beer signs. A glowing Wurlitzer jukebox stands in a corner, its light adding to the warm amber practical lighting from dim pendant lamps, enhancing the subtle haze and cinematic late-night atmosphere throughout the entire establishment. ",
+    "source_assets": {
+      "image": "https://cdn.marble.worldlabs.ai/7391f97b-8290-4f71-9f17-ffbdcd3a00e5/1967fee8_image_prompt_sanitized.png",
+      "environment": "https://cdn.marble.worldlabs.ai/7391f97b-8290-4f71-9f17-ffbdcd3a00e5/de1fa974-99b9-4da2-95a8-a97e94f28755_ceramic_150k.spz"
+    },
+    "attribution": "Imported public example. Original creation remains credited to its Marble author."
+  }
+]

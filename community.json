@@ -1,0 +1,98 @@
+[
+  {
+    "id": "venice_sunset",
+    "title": "Venice Sunset",
+    "category": "Architecture",
+    "author": "Greg Zaal",
+    "description": "An open photographic environment from Poly Haven. Explore the light and atmosphere in a full 360\u00b0 panorama.",
+    "image": "/reverie/assets/venice_sunset-cover.jpg",
+    "panorama": "/reverie/assets/venice_sunset.jpg",
+    "source": "https://polyhaven.com/a/venice_sunset",
+    "kind": "panorama",
+    "license": "CC0"
+  },
+  {
+    "id": "autumn_forest_04",
+    "title": "Autumn Forest 04",
+    "category": "Nature",
+    "author": "Alexander Scholten",
+    "description": "An open photographic environment from Poly Haven. Explore the light and atmosphere in a full 360\u00b0 panorama.",
+    "image": "/reverie/assets/autumn_forest_04-cover.jpg",
+    "panorama": "/reverie/assets/autumn_forest_04.jpg",
+    "source": "https://polyhaven.com/a/autumn_forest_04",
+    "kind": "panorama",
+    "license": "CC0"
+  },
+  {
+    "id": "abandoned_factory_canteen_01",
+    "title": "Abandoned Factory Canteen 01",
+    "category": "Interiors",
+    "author": "Sergej Majboroda",
+    "description": "An open photographic environment from Poly Haven. Explore the light and atmosphere in a full 360\u00b0 panorama.",
+    "image": "/reverie/assets/abandoned_factory_canteen_01-cover.jpg",
+    "panorama": "/reverie/assets/abandoned_factory_canteen_01.jpg",
+    "source": "https://polyhaven.com/a/abandoned_factory_canteen_01",
+    "kind": "panorama",
+    "license": "CC0"
+  },
+  {
+    "id": "studio_small_09",
+    "title": "Studio Small 09",
+    "category": "Interiors",
+    "author": "Sergej Majboroda",
+    "description": "An open photographic environment from Poly Haven. Explore the light and atmosphere in a full 360\u00b0 panorama.",
+    "image": "/reverie/assets/studio_small_09-cover.jpg",
+    "panorama": "/reverie/assets/studio_small_09.jpg",
+    "source": "https://polyhaven.com/a/studio_small_09",
+    "kind": "panorama",
+    "license": "CC0"
+  },
+  {
+    "id": "potsdamer_platz",
+    "title": "Potsdamer Platz",
+    "category": "Architecture",
+    "author": "Greg Zaal",
+    "description": "An open photographic environment from Poly Haven. Explore the light and atmosphere in a full 360\u00b0 panorama.",
+    "image": "/reverie/assets/potsdamer_platz-cover.jpg",
+    "panorama": "/reverie/assets/potsdamer_platz.jpg",
+    "source": "https://polyhaven.com/a/potsdamer_platz",
+    "kind": "panorama",
+    "license": "CC0"
+  },
+  {
+    "id": "shanghai_bund",
+    "title": "Shanghai Bund",
+    "category": "Architecture",
+    "author": "Greg Zaal",
+    "description": "An open photographic environment from Poly Haven. Explore the light and atmosphere in a full 360\u00b0 panorama.",
+    "image": "/reverie/assets/shanghai_bund-cover.jpg",
+    "panorama": "/reverie/assets/shanghai_bund.jpg",
+    "source": "https://polyhaven.com/a/shanghai_bund",
+    "kind": "panorama",
+    "license": "CC0"
+  },
+  {
+    "id": "kloofendal_48d_partly_cloudy_puresky",
+    "title": "Kloofendal 48d Partly Cloudy (Pure Sky)",
+    "category": "Nature",
+    "author": "Greg Zaal, Jarod Guest",
+    "description": "An open photographic environment from Poly Haven. Explore the light and atmosphere in a full 360\u00b0 panorama.",
+    "image": "/reverie/assets/kloofendal_48d_partly_cloudy_puresky-cover.jpg",
+    "panorama": "/reverie/assets/kloofendal_48d_partly_cloudy_puresky.jpg",
+    "source": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
+    "kind": "panorama",
+    "license": "CC0"
+  },
+  {
+    "id": "misty_pines",
+    "title": "Misty Pines",
+    "category": "Nature",
+    "author": "Greg Zaal",
+    "description": "An open photographic environment from Poly Haven. Explore the light and atmosphere in a full 360\u00b0 panorama.",
+    "image": "/reverie/assets/misty_pines-cover.jpg",
+    "panorama": "/reverie/assets/misty_pines.jpg",
+    "source": "https://polyhaven.com/a/misty_pines",
+    "kind": "panorama",
+    "license": "CC0"
+  }
+]

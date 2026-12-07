@@ -1,0 +1,19 @@
+{
+  "id": "8a62c661-aaf2-41fe-a980-f9bef671dcea",
+  "title": "Bustling Ancient Marketplace Street",
+  "description": "The scene is a lively ancient marketplace street, rendered in a realistic style, exuding an inviting and warm atmosphere under the bright sunlight. The overall tone is one of industrious activity and daily commerce, with a strong sense of a historical setting. The street is unpaved, made of packed dirt with visible tire tracks or cart ruts, indicating frequent passage. Buildings constructed from light brown adobe or mud brick line both sides of the thoroughfare, their facades adorned with various items for sale or household decorations. On the left side, a large, rounded oven with a chimney emits smoke, signifying an active bakery or pottery workshop, surrounded by shelves and tables laden with numerous terracotta pots, bowls, and large jars. Opposite, on the right side, multiple stalls with wooden tables are filled with baskets overflowing with baked goods, predominantly loaves of bread, suggesting a bustling bakery or market. Overhead, clotheslines are stretched between buildings, di",
+  "author": "Eslam Shamy",
+  "kind": "marble",
+  "source": "https://marble.worldlabs.ai/world/8a62c661-aaf2-41fe-a980-f9bef671dcea",
+  "created": "2026-07-08T18:30:35+00:00",
+  "imported": "2026-11-30T08:23:44.099932+00:00",
+  "category": "Marble examples",
+  "image": "/api/studio/imports/marble/8a62c661-aaf2-41fe-a980-f9bef671dcea/cover.jpg",
+  "environment": "/api/studio/imports/marble/8a62c661-aaf2-41fe-a980-f9bef671dcea/environment.spz",
+  "original_prompt": "The scene is a lively ancient marketplace street, rendered in a realistic style, exuding an inviting and warm atmosphere under the bright sunlight. The overall tone is one of industrious activity and daily commerce, with a strong sense of a historical setting. The street is unpaved, made of packed dirt with visible tire tracks or cart ruts, indicating frequent passage. Buildings constructed from light brown adobe or mud brick line both sides of the thoroughfare, their facades adorned with various items for sale or household decorations. On the left side, a large, rounded oven with a chimney emits smoke, signifying an active bakery or pottery workshop, surrounded by shelves and tables laden with numerous terracotta pots, bowls, and large jars. Opposite, on the right side, multiple stalls with wooden tables are filled with baskets overflowing with baked goods, predominantly loaves of bread, suggesting a bustling bakery or market. Overhead, clotheslines are stretched between buildings, displaying fabrics or laundry, and awnings provide shade for some of the market stalls. Further down the street, the sun's rays pierce through the narrow opening between the buildings, casting dramatic highlights and shadows. The left side of the street features a large, tall wooden shelving unit holding various sizes of ceramic pots and dishes, positioned next to a wooden table with more pottery. The large oven stands prominently beside the table, with smaller pots placed on its flat top surface. Baskets filled with other items are positioned near the oven's base, beside more large ceramic jars. The right side of the street is lined with several wooden tables displaying woven baskets filled with bread under retractable awnings. The buildings extend into the distance, narrowing the street, creating a tunnel-like effect from the sunlight. ",
+  "source_assets": {
+    "image": "https://cdn.marble.worldlabs.ai/8a62c661-aaf2-41fe-a980-f9bef671dcea/04f9ce74_image_prompt_sanitized.png",
+    "environment": "https://cdn.marble.worldlabs.ai/8a62c661-aaf2-41fe-a980-f9bef671dcea/065fa371-7299-45d0-b63a-9511d365c4eb_ceramic_150k.spz"
+  },
+  "attribution": "Imported public example. Original creation remains credited to its Marble author."
+}

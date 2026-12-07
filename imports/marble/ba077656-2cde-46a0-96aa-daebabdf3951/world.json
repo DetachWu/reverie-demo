@@ -1,0 +1,19 @@
+{
+  "id": "ba077656-2cde-46a0-96aa-daebabdf3951",
+  "title": "Great Wall Sunset Majesty",
+  "description": "The scene is a photorealistic 3D rendition of the Great Wall, captured with a cinematic style and imbued with a majestic, awe-inspiring tone. The overall atmosphere evokes a sense of ancient grandeur and natural splendor at sunset. A short, straight, and unobstructed segment of the Great Wall extends directly from the viewer's current position, leading to a large, prominent gatehouse/watchtower. The watchtower serves as a crucial transition point for another segment of the world, suggesting the vast expanse of the wall continues beyond. The wall and watchtower are constructed from realistic gray-brown stone bricks, featuring symmetrical battlements along their edges. The walkway on top of the wall is clean and clear, inviting passage. Warm, golden sunset lighting bathes the entire scene, casting a radiant orange glow across the sky. Layered mountain ranges, draped in lush green foliage, recede into the distance, partially obscured by a soft sea of clouds that blankets the valleys. The ",
+  "author": "Qleap",
+  "kind": "marble",
+  "source": "https://marble.worldlabs.ai/world/ba077656-2cde-46a0-96aa-daebabdf3951",
+  "created": "2026-08-06T06:54:05+00:00",
+  "imported": "2026-11-30T08:23:42.651955+00:00",
+  "category": "Marble examples",
+  "image": "/api/studio/imports/marble/ba077656-2cde-46a0-96aa-daebabdf3951/cover.jpg",
+  "environment": "/api/studio/imports/marble/ba077656-2cde-46a0-96aa-daebabdf3951/environment.spz",
+  "original_prompt": "The scene is a photorealistic 3D rendition of the Great Wall, captured with a cinematic style and imbued with a majestic, awe-inspiring tone. The overall atmosphere evokes a sense of ancient grandeur and natural splendor at sunset. A short, straight, and unobstructed segment of the Great Wall extends directly from the viewer's current position, leading to a large, prominent gatehouse/watchtower. The watchtower serves as a crucial transition point for another segment of the world, suggesting the vast expanse of the wall continues beyond. The wall and watchtower are constructed from realistic gray-brown stone bricks, featuring symmetrical battlements along their edges. The walkway on top of the wall is clean and clear, inviting passage. Warm, golden sunset lighting bathes the entire scene, casting a radiant orange glow across the sky. Layered mountain ranges, draped in lush green foliage, recede into the distance, partially obscured by a soft sea of clouds that blankets the valleys. The wall stretches for a short, compact distance before meeting the imposing structure of the watchtower, which dominates the midground. The layered mountains form a continuous panorama, with the sea of clouds weaving through their peaks and valleys, extending indefinitely in all directions. The watchtower is centrally positioned, acting as a focal point for the visible and unseen portions of the wall. ",
+  "source_assets": {
+    "image": "https://cdn.marble.worldlabs.ai/ba077656-2cde-46a0-96aa-daebabdf3951/5bd588fb_image_prompt_sanitized.png",
+    "environment": "https://cdn.marble.worldlabs.ai/ba077656-2cde-46a0-96aa-daebabdf3951/3d71d118-d5b5-4a70-aab6-e0cd271906d0_ceramic_150k.spz"
+  },
+  "attribution": "Imported public example. Original creation remains credited to its Marble author."
+}
