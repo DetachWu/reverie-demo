@@ -1,6 +1,6 @@
 # Reverie
 
-Turn a photograph into an editable 3D scene. Start with the osmanthus courtyard below, inspect the two reconstructed objects, then decide what belongs in the world before generating it.
+Turn a photograph into an editable 3D scene. Explore the original courtyard photograph, its generated world, and the two reconstructed objects.
 
 <img src="presets/courtyard/photo.png" width="540" alt="Original courtyard photograph">
 
@@ -8,7 +8,7 @@ Turn a photograph into an editable 3D scene. Start with the osmanthus courtyard 
 
 ## Try it without an API key
 
-Choose **Osmanthus Courtyard** on the home page, in Community or in Memories. The [online demo](https://reverie-demo.onrender.com/?preset=courtyard) and [local shortcut](http://127.0.0.1:8770/?preset=courtyard) open the two saved models. Select the tree or basketball to rotate it, choose **Download GLB** to save it, or use **Back** to see the original photo and selections. Previewing the example needs no key. Generating a new world requires your own Atlas key.
+Open [Osmanthus Courtyard](https://reverie-demo.onrender.com/?preset=courtyard) from the home page or [Memories](https://reverie-demo.onrender.com/#memories). The photograph appears while the saved 3D world loads. Drag to explore, or choose **Edit objects** to inspect the tree and basketball separately. Viewing this example requires no API key or new generation.
 
 ## How it works
 

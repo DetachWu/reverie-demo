@@ -295,6 +295,14 @@ def courtyard_sample():
     return FileResponse(ROOT / "presets/courtyard/photo.png")
 
 
+@app.get("/sample/courtyard/{name}")
+def courtyard_download(name: str):
+    from preset_library import courtyard_file
+    path = courtyard_file(name)
+    return FileResponse(path, filename=name if name.endswith(".zip") else None,
+                        headers={"Cache-Control": "public, max-age=86400"})
+
+
 @app.get("/")
 def home():
     return FileResponse(ROOT/"redesign/reverie-v2/index.html")

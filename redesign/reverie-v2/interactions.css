@@ -15,7 +15,9 @@
 .courtyard-shortcut strong{font:400 22px/1.2 var(--display);margin:6px 0}
 .courtyard-shortcut small{font-size:12px;line-height:1.45;color:#76644c}
 .courtyard-shortcut>span:last-child{font-size:22px}
-.community-gallery .sample-card{margin:auto;width:min(90vw,560px);height:auto;aspect-ratio:16/9}
+#memoryPhoto[src="/sample/courtyard"]{object-fit:contain}
+.memory-image-wrap:has(#memoryLoading:not([hidden])) .memory-viewer{visibility:hidden}
+#worldLoading,#memoryLoading{background:#fffdf6ee;backdrop-filter:none;inset:auto 50% 18px auto;transform:translateX(50%);border-radius:24px;padding:10px 18px;white-space:nowrap;font-size:13px;pointer-events:none}
 .flow-dialog[open]{display:flex;flex-direction:column}
 .flow-dialog :is(.dialog-header,.dialog-footer){flex-shrink:0}
 .flow-dialog .flow-content{min-height:0;overflow:auto}

@@ -31,13 +31,14 @@
         <p id="dropHint">Bring a photograph.</p>
         <a id="tryCourtyard" class="courtyard-shortcut" href="/?preset=courtyard">
           <img src="/sample/courtyard" alt="A basketball beneath a flowering osmanthus tree">
-          <span><small lang="zh-CN">老院桂树与旧篮球</small><strong>Osmanthus Courtyard</strong><small>Two 3D models · No key needed</small></span>
+          <span><small lang="zh-CN">老院桂树与旧篮球</small><strong>Osmanthus Courtyard</strong><small>View 3D world · No key needed</small></span>
           <span aria-hidden="true">→</span>
         </a>
         <p class="demo-note">Add your own API keys to generate a new world.</p>
       </div>
       <div id="photoWorkspace" class="photo-workspace" hidden>
         <div class="photo-surface" id="photoSurface"><img id="sourcePhoto" alt="Your photograph"><div id="worldViewer" class="world-viewer" hidden></div>
+          <div id="worldLoading" class="viewer-loading" role="status" hidden><span class="spinner"></span><span>Opening your world</span></div>
           <div id="worldBusy" class="world-busy" hidden><div class="portal-loader" aria-hidden="true"><i></i><i></i><i></i></div><h2>Giving your memory a world</h2><p id="worldMessage">Preparing the space</p><button id="leaveWorld" class="text-button">Back to assets</button></div>
           <button id="replacePhoto" class="surface-button" aria-label="Replace photograph" title="Replace photograph"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
         </div>

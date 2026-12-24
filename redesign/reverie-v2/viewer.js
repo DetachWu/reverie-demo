@@ -86,23 +86,24 @@ export async function openWorld(host,item){
   const v=baseViewer(host,'#111116');
   try{
     const info=item.result;
-    const prefix=item.kind==='legacy'?`/file/${item.photo}/${item.world_id||item.id}/`:`/api/studio/files/${item.photo}/worlds/${item.world_id||item.id}/`;
+    const prefix=item.kind==='preset'?'/sample/courtyard/':item.kind==='legacy'?`/file/${item.photo}/${item.world_id||item.id}/`:`/api/studio/files/${item.photo}/worlds/${item.world_id||item.id}/`;
     const {SparkRenderer,SplatMesh}=await import('/spark/spark.module.min.js');
     const spark=new SparkRenderer({renderer:v.renderer,onDirty:v.draw});
     const splats=new SplatMesh({url:prefix+'environment.spz'});
     splats.applyMatrix4(new THREE.Matrix4().set(...info.worldToCapture.flat()));
     v.scene.add(spark,splats);
-    await splats.initialized;
+    const entries=info.objects||[{file:'object.glb',transform:info.objectToCapture}];
+    const loader=new GLTFLoader();
+    v.setExtraDispose(()=>{splats.dispose();spark.dispose();});
+    await Promise.all([splats.initialized,...entries.map(async object=>{
+      const root=(await loader.loadAsync(prefix+object.file)).scene;
+      root.applyMatrix4(new THREE.Matrix4().set(...object.transform.flat()));v.scene.add(root);
+    })]);
     v.renderer.toneMapping=THREE.NoToneMapping;
     v.scene.add(new THREE.HemisphereLight(0xfff4e9,0x777781,2.5));
     const light=new THREE.DirectionalLight(0xffffff,1.5);light.position.set(2,4,3);v.scene.add(light);
     const room=new RoomEnvironment(),pmrem=new THREE.PMREMGenerator(v.renderer),env=pmrem.fromScene(room);
     room.dispose();pmrem.dispose();v.scene.environment=env.texture;
-    const entries=info.objects||[{file:'object.glb',transform:info.objectToCapture}];
-    for(const object of entries){
-      const root=(await new GLTFLoader().loadAsync(prefix+object.file)).scene;
-      root.applyMatrix4(new THREE.Matrix4().set(...object.transform.flat()));v.scene.add(root);
-    }
     v.camera.fov=info.verticalFov;v.controls.minDistance=info.distance*.08;v.controls.maxDistance=info.distance*4;
     function reset(){v.camera.position.set(0,0,0);v.controls.target.set(0,0,-info.distance);v.controls.update();v.resize();}
     reset();v.setExtraDispose(()=>{splats.dispose();spark.dispose();env.dispose();});

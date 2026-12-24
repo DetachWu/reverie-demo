@@ -10,4 +10,6 @@ exports/
 __pycache__/
 *.pyc
 *.log
+presets/courtyard/*.zip
+presets/courtyard/unity-export.json
 .git/

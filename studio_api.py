@@ -444,7 +444,8 @@ def make_router(project, analyze):
 
     @router.get("/memories")
     def memories():
-        items, legacy = [], {}
+        from preset_library import courtyard_memory
+        items, legacy = [courtyard_memory()], {}
         for folder in (workspace() / "projects").iterdir():
             if not folder.is_dir() or not (folder / "project.json").exists():
                 continue

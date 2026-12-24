@@ -10,6 +10,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 && rm 
 COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
+RUN python preset_library.py
 COPY --from=web-dependencies /app/node_modules ./node_modules
 RUN mkdir -p models && useradd --create-home reverie && chown -R reverie:reverie /app
 USER reverie

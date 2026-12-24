@@ -1,5 +1,5 @@
 import {$,state,api,post,toast,saveDraft,invalidateViewer,dialogClose,isCourtyard,draftKey} from './shared.js';
-import {initWorkflow,showCompletedWorld,resumePolling,rememberSavedAssets,resetWorkflow,begin} from './workflow.js';
+import {initWorkflow,showCompletedWorld,resumePolling,rememberSavedAssets,resetWorkflow} from './workflow.js';
 import {initLibrary,refreshMemories,showMemories,showCommunity,leaveLibrary} from './library.js';
 import {initPointerScene} from './pointer-scene.js';
 import {initObjectPicker} from './object-picker.js';
@@ -16,14 +16,13 @@ document.querySelectorAll('[data-page]').forEach(button=>button.addEventListener
 $('homeButton').onclick=()=>{if(isCourtyard())location.assign('/');else navigate('workbench');};
 $('addPhoto').onclick=$('replacePhoto').onclick=()=>$('photoFile').click();
 $('newTask').onclick=async()=>{
-  if(isCourtyard()&&!state.worldJob){location.assign('/');return;}
   if(!state.world){toast('Wait for your world to finish before starting a new task.');return;}
   ++uploadToken;resetWorkflow();
   document.querySelectorAll('dialog[open]').forEach(dialog=>dialog.close());
   invalidateViewer('world',$('worldViewer'));invalidateViewer('asset',$('assetViewer'));
   if(state.url?.startsWith('blob:'))URL.revokeObjectURL(state.url);
   Object.assign(state,{blob:null,url:null,name:'',project:null,candidates:[],jobs:[],world:null,worldJob:null,flow:'objects',selectedAsset:null,assetSnapshot:null,assetEdits:{},flowError:null});
-  sessionStorage.removeItem(draftKey());leavePreset();
+  sessionStorage.removeItem(draftKey());leavePreset();$('worldLoading').hidden=true;
   $('photoFile').value='';$('sourcePhoto').removeAttribute('src');$('sourcePhoto').hidden=false;
   $('photoLabel').textContent='';$('worldViewer').replaceChildren();$('assetViewer').replaceChildren();
   $('workbench').classList.remove('has-photo','dragging');$('emptyUpload').hidden=false;$('photoWorkspace').hidden=true;
@@ -48,7 +47,7 @@ async function loadPhoto(file){
     if(Math.min(image.naturalWidth,image.naturalHeight)<32||image.naturalWidth*image.naturalHeight>30000000)throw Error('Use a photograph at least 32 pixels wide and under 30 megapixels.');
     if(state.url?.startsWith('blob:'))URL.revokeObjectURL(state.url);
     invalidateViewer('world',$('worldViewer'));state.blob=file;state.url=url;state.name=file.name;state.project=null;state.candidates=[];state.jobs=[];state.assetSnapshot=null;state.assetEdits={};state.world=null;state.worldJob=null;state.flow='objects';
-    leavePreset();sessionStorage.removeItem(draftKey());$('workbench').classList.add('has-photo');$('emptyUpload').hidden=true;$('photoWorkspace').hidden=false;
+    leavePreset();sessionStorage.removeItem(draftKey());$('worldLoading').hidden=true;$('workbench').classList.add('has-photo');$('emptyUpload').hidden=true;$('photoWorkspace').hidden=false;
     $('sourcePhoto').src=url;$('sourcePhoto').hidden=false;$('photoLabel').textContent=file.name;$('worldBusy').hidden=true;$('worldViewer').hidden=true;$('worldHint').hidden=true;
     $('generate').hidden=false;$('generate').textContent='Generate';$('editWorld').hidden=true;$('downloadWorld').hidden=true;$('newTask').hidden=true;$('replacePhoto').hidden=false;
   }catch(e){URL.revokeObjectURL(url);toast(e.message.startsWith('Use a photograph')?e.message:'This image could not be opened. Try another photograph.');}
@@ -125,29 +124,20 @@ async function restoreDraft(){
 }
 
 async function openCourtyard(){
-  if(!state.project){
-    const token=uploadToken;
-    const {project,jobs,title}=await api('/api/studio/presets/courtyard',post({}));
-    if(token!==uploadToken)return;
-    const selected=new Set(jobs.map(job=>job.candidate));
-    Object.assign(state,{project,jobs,name:title,url:`/file/${project.id}/photo.png`,flow:'assets',
-      candidates:project.candidates.map(candidate=>({...candidate,selected:selected.has(candidate.id)}))});
-    rememberSavedAssets();
-    $('workbench').classList.add('has-photo');$('emptyUpload').hidden=true;$('photoWorkspace').hidden=false;
-    $('sourcePhoto').src=state.url;$('photoLabel').textContent=title;
-  }
-  if(state.world||state.worldJob)return;
-  $('generate').textContent='View 3D objects';
-  $('newTask').hidden=false;
-  if(state.page==='workbench')await begin();
+  const item=state.memories.find(m=>m.kind==='preset'&&m.id==='courtyard');
+  if(!item)throw Error('The courtyard scene is unavailable.');
+  state.url=item.image;state.name=item.title;
+  $('workbench').classList.add('has-photo');$('emptyUpload').hidden=true;$('photoWorkspace').hidden=false;
+  $('sourcePhoto').src=item.image;$('photoLabel').textContent=item.title;
+  await showCompletedWorld(item);
 }
 
 try{
-  // Establish one visitor session before importing the preset or restoring edits.
+  // Establish one visitor session before restoring edits.
   await refreshKeys();
   await Promise.all([api('/api/studio/profile').then(profile=>{state.profile=profile;renderProfile();}),refreshMemories()]);
   await navigate(location.hash.slice(1)||'workbench');
   await restoreDraft();
-  if(isCourtyard()&&!state.blob)await openCourtyard();
+  if(isCourtyard()&&!state.world&&!state.worldJob&&!state.blob)await openCourtyard();
 }
 catch(e){toast('The studio could not connect. '+e.message);}

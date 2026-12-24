@@ -27,7 +27,7 @@ function restoreSavedSelection(){
 }
 function flowForward(){
   if(state.flow==='objects'&&state.jobs.length){restoreSavedSelection();state.flow='assets';renderFlow();}
-  else if(state.flow==='assets'&&(state.world||state.worldJob)){dialogClose('flowDialog');if(state.world)showCompletedWorld(state.world);else showWorldBusy();}
+  else if(state.flow==='assets'&&(state.world||state.worldJob)){dialogClose('flowDialog');if(!state.world)showWorldBusy();else if(!state.viewers.has('world')&&$('worldLoading').hidden)showCompletedWorld(state.world);}
 }
 
 export async function begin(){
@@ -105,7 +105,7 @@ function flowBack(){
 }
 
 function renderGallery(){
-  $('flowContent').innerHTML=`<div class="asset-gallery"><p class="preset-steps">✓ Photo & selections <span>→</span> ✓ 3D assets <span>→</span> <strong>Step 3 · Generate world</strong></p><div class="asset-gallery-heading"><div><h2>${state.project?.preset==="courtyard"?"Osmanthus Courtyard":"A little collection of your world."}</h2><p>${state.project?.preset==="courtyard"?"Select a model to rotate it, or go back to the original photograph.":"Every object has a life beyond the photograph."}</p></div></div><div class="asset-grid">${state.jobs.map(job=>{
+  $('flowContent').innerHTML=`<div class="asset-gallery"><p class="preset-steps">✓ Photo & selections <span>→</span> ✓ 3D assets <span>→</span> <strong>${state.world?'✓ World ready':'Step 3 · Generate world'}</strong></p><div class="asset-gallery-heading"><div><h2>A little collection of your world.</h2><p>Every object has a life beyond the photograph.</p></div></div><div class="asset-grid">${state.jobs.map(job=>{
     const c=state.candidates.find(c=>c.id===job.candidate),result=job.result;
     const ready=job.state==='ready';
     const photo=fileUrl(state.project.id,'assets',job.id,result?.preview?'preview.jpg':'reference.png');
@@ -217,11 +217,33 @@ async function finishWorld(result){
 export async function showCompletedWorld(item){
   state.world=item;$('worldBusy').hidden=true;$('worldViewer').hidden=false;$('generate').hidden=true;$('replacePhoto').hidden=true;$('editWorld').hidden=false;$('editWorld').textContent='Edit objects';$('downloadWorld').hidden=false;$('newTask').hidden=false;$('worldHint').hidden=false;
   if(item.kind==='marble')$('editWorld').hidden=true;
-  $('worldViewer').innerHTML='<div class="viewer-loading"><span class="spinner"></span><span>Opening your world</span></div>';
-  try{const viewer=await attachViewer('world',$('worldViewer'),()=>openWorld($('worldViewer'),item));if(viewer&&state.world===item)$('sourcePhoto').hidden=true;}catch(e){toast('Your world is saved. The preview could not open on this browser.');}
+  const host=$('worldViewer');
+  $('worldHint').hidden=true;
+  $('worldLoading').lastElementChild.textContent=item.kind==='preset'?'Opening 3D scene · 85 MB':'Opening your world';
+  $('worldLoading').hidden=false;$('sourcePhoto').hidden=false;host.style.visibility='hidden';
+  try{
+    const viewer=await attachViewer('world',host,()=>openWorld(host,item));
+    if(viewer&&state.world===item){host.style.visibility='';$('sourcePhoto').hidden=true;$('worldHint').hidden=false;}
+  }catch(e){
+    if(state.world===item)toast('The 3D preview could not open. You can still download the world.');
+  }finally{if(state.world===item)$('worldLoading').hidden=true;}
 }
 
 export async function editWorld(){
+  // Opening a saved world is read-only. Create a visitor workspace only for edits.
+  if(state.world?.kind==='preset'&&!state.project){
+    const item=state.world;
+    $('editWorld').disabled=true;
+    try{
+      const {project,jobs}=await api('/api/studio/presets/courtyard',post({}));
+      if(state.world!==item)return;
+      const selected=new Set(jobs.map(job=>job.candidate));
+      state.project=project;state.jobs=jobs;
+      state.candidates=project.candidates.map(c=>({...c,selected:selected.has(c.id)}));
+      rememberSavedAssets();
+    }catch(e){toast(e.message);return;}
+    finally{$('editWorld').disabled=false;}
+  }
   if(state.world?.kind==='legacy'){
     const item=state.world;
     try{
