@@ -8,7 +8,7 @@ Turn a photograph into an editable 3D scene. Start with the osmanthus courtyard 
 
 ## Try it without an API key
 
-After starting the server, open [the courtyard preset](http://127.0.0.1:8770/?preset=courtyard). Step 3 includes the photograph, editable selections and two downloadable GLB models. Return to the object editor to inspect the masks. Reopening the preset keeps edits within your session.
+Choose **Osmanthus Courtyard** on the home page, in Community or in Memories. The [online demo](https://reverie-demo.onrender.com/?preset=courtyard) and [local shortcut](http://127.0.0.1:8770/?preset=courtyard) open the two saved models. Select the tree or basketball to rotate it, choose **Download GLB** to save it, or use **Back** to see the original photo and selections. Previewing the example needs no key. Generating a new world requires your own Atlas key.
 
 ## How it works
 

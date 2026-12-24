@@ -289,6 +289,12 @@ def sample():
     return FileResponse(ROOT/"assets/coffee.png")
 
 
+@app.get("/sample/courtyard")
+def courtyard_sample():
+    # Use the same bundled photograph that the demo already imports for guests.
+    return FileResponse(ROOT / "presets/courtyard/photo.png")
+
+
 @app.get("/")
 def home():
     return FileResponse(ROOT/"redesign/reverie-v2/index.html")

@@ -21,6 +21,8 @@ export async function attachViewer(name,host,loader){
   catch(error){if(host._viewerToken===token){host.innerHTML='';const message=document.createElement('div');message.className='viewer-error';message.textContent='This preview could not open. '+error.message;host.append(message);}throw error;}
 }
 export function invalidateViewer(name,host){host._viewerToken=null;closeViewer(name);}
-export function saveDraft(){if(state.project)sessionStorage.setItem('reverie-draft',JSON.stringify({project:state.project.id,candidates:state.candidates,jobs:state.jobs,assetSnapshot:state.assetSnapshot,assetEdits:state.assetEdits,worldJob:state.worldJob,world:state.world,name:state.name}));else if(state.world?.kind==='marble')sessionStorage.setItem('reverie-draft',JSON.stringify({imported:state.world.world_id||state.world.id}));}
+export const isCourtyard=()=>new URLSearchParams(location.search).get('preset')==='courtyard';
+export const draftKey=()=>isCourtyard()?'reverie-courtyard-draft':'reverie-draft';
+export function saveDraft(){if(state.project)sessionStorage.setItem(draftKey(),JSON.stringify({project:state.project.id,candidates:state.candidates,jobs:state.jobs,assetSnapshot:state.assetSnapshot,assetEdits:state.assetEdits,worldJob:state.worldJob,world:state.world,name:state.name}));else if(state.world?.kind==='marble')sessionStorage.setItem(draftKey(),JSON.stringify({imported:state.world.world_id||state.world.id}));}
 export function dialogClose(id){const d=$(id);if(d.open)d.close();}
 export function fileUrl(pid,kind,id,name){return `/api/studio/files/${pid}/${kind}/${id}/${name}`;}

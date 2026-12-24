@@ -105,7 +105,7 @@ function flowBack(){
 }
 
 function renderGallery(){
-  $('flowContent').innerHTML=`<div class="asset-gallery"><p class="preset-steps">✓ Photo & selections <span>→</span> ✓ 3D assets <span>→</span> <strong>Step 3 · Generate world</strong></p><div class="asset-gallery-heading"><div><h2>A little collection of your world.</h2><p>Every object has a life beyond the photograph.</p></div></div><div class="asset-grid">${state.jobs.map(job=>{
+  $('flowContent').innerHTML=`<div class="asset-gallery"><p class="preset-steps">✓ Photo & selections <span>→</span> ✓ 3D assets <span>→</span> <strong>Step 3 · Generate world</strong></p><div class="asset-gallery-heading"><div><h2>${state.project?.preset==="courtyard"?"Osmanthus Courtyard":"A little collection of your world."}</h2><p>${state.project?.preset==="courtyard"?"Select a model to rotate it, or go back to the original photograph.":"Every object has a life beyond the photograph."}</p></div></div><div class="asset-grid">${state.jobs.map(job=>{
     const c=state.candidates.find(c=>c.id===job.candidate),result=job.result;
     const ready=job.state==='ready';
     const photo=fileUrl(state.project.id,'assets',job.id,result?.preview?'preview.jpg':'reference.png');

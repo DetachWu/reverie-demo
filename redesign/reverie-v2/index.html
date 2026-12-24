@@ -28,7 +28,13 @@
       <div class="hero-heading"><h1>Reverie</h1><p>A moment, remembered. A world, returned to.</p></div>
       <div id="emptyUpload" class="upload-start">
         <button id="addPhoto" class="add-photo" aria-label="Add a photograph"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 8v32M8 24h32"/></svg></button>
-        <p id="dropHint">Bring a photograph.</p><p class="demo-note" style="font-size:12px;opacity:.65;text-align:center">Public demo · Add your own API keys to generate.<br>Explore Community or Memories for existing worlds.</p>
+        <p id="dropHint">Bring a photograph.</p>
+        <a id="tryCourtyard" class="courtyard-shortcut" href="/?preset=courtyard">
+          <img src="/sample/courtyard" alt="A basketball beneath a flowering osmanthus tree">
+          <span><small lang="zh-CN">老院桂树与旧篮球</small><strong>Osmanthus Courtyard</strong><small>Two 3D models · No key needed</small></span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <p class="demo-note">Add your own API keys to generate a new world.</p>
       </div>
       <div id="photoWorkspace" class="photo-workspace" hidden>
         <div class="photo-surface" id="photoSurface"><img id="sourcePhoto" alt="Your photograph"><div id="worldViewer" class="world-viewer" hidden></div>

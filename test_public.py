@@ -33,6 +33,25 @@ class PublicDeployment(TestCase):
         self.assertIn('httponly', result.headers['set-cookie'].lower())
         self.assertEqual(result.headers['cache-control'], 'no-store')
 
+    def test_existing_courtyard_shortcut_uses_the_bundled_photo_and_models(self):
+        home = self.a.get('/').text
+        self.assertIn('href="/?preset=courtyard"', home)
+        self.assertIn('src="/sample/courtyard"', home)
+        self.assertFalse(list(Path(self.temp.name).rglob('project.json')))
+        sample = self.a.post('/api/studio/presets/courtyard').json()
+        pid = sample['project']['id']
+        photo = self.a.get(f'/file/{pid}/photo.png')
+        self.assertEqual(photo.status_code, 200)
+        self.assertEqual(self.a.get('/sample/courtyard').content, photo.content)
+        self.assertEqual(self.b.get(f'/file/{pid}/photo.png').status_code, 404)
+        self.assertEqual([j['result']['name'] for j in sample['jobs']], ['Osmanthus tree', 'Worn basketball'])
+        for job in sample['jobs']:
+            self.assertEqual(job['state'], 'ready')
+            url = f"/api/studio/files/{pid}/assets/{job['id']}/object.glb"
+            self.assertEqual(self.a.get(url, headers={'Range': 'bytes=0-3'}).content, b'glTF')
+            self.assertEqual(self.b.get(url).status_code, 404)
+        self.assertFalse(any(key['configured'] for key in self.a.get('/api/studio/keys').json().values()))
+
     def test_keys_are_isolated_masked_not_written_and_clearable(self):
         secret = 'visitor-a-private-key-12345'
         result = self.a.post('/api/studio/keys', json={'openai': secret})
