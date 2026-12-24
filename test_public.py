@@ -34,58 +34,65 @@ class PublicDeployment(TestCase):
         self.assertIn('httponly', result.headers['set-cookie'].lower())
         self.assertEqual(result.headers['cache-control'], 'no-store')
 
-    def test_existing_courtyard_shortcut_uses_the_bundled_photo_and_models(self):
-        home = self.a.get('/').text
-        self.assertIn('href="/?preset=courtyard"', home)
-        self.assertIn('src="/sample/courtyard"', home)
-        self.assertFalse(list(Path(self.temp.name).rglob('project.json')))
-        sample = self.a.post('/api/studio/presets/courtyard').json()
-        pid = sample['project']['id']
-        photo = self.a.get(f'/file/{pid}/photo.png')
-        self.assertEqual(photo.status_code, 200)
-        self.assertEqual(self.a.get('/sample/courtyard').content, photo.content)
-        self.assertEqual(self.b.get(f'/file/{pid}/photo.png').status_code, 404)
-        self.assertEqual([j['result']['name'] for j in sample['jobs']], ['Osmanthus tree', 'Worn basketball'])
-        for job in sample['jobs']:
-            self.assertEqual(job['state'], 'ready')
-            url = f"/api/studio/files/{pid}/assets/{job['id']}/object.glb"
-            self.assertEqual(self.a.get(url, headers={'Range': 'bytes=0-3'}).content, b'glTF')
-            self.assertEqual(self.b.get(url).status_code, 404)
-        self.assertFalse(any(key['configured'] for key in self.a.get('/api/studio/keys').json().values()))
-
-    def test_courtyard_is_a_saved_world_without_importing_a_project(self):
+    def test_courtyard_only_appears_in_memories(self):
+        home = self.a.get('/')
+        self.assertNotIn('courtyard', home.text.lower())
+        self.assertIn('id="addPhoto"', home.text)
+        self.assertIn('no-cache', home.headers['cache-control'])
+        self.assertEqual(self.a.get('/?preset=courtyard', follow_redirects=False).headers['location'], '/#memories')
+        self.assertTrue(self.a.get('/sample').content.startswith(b'\x89PNG'))
         memories = self.a.get('/api/studio/memories').json()
-        courtyard, = [m for m in memories if m['id'] == 'courtyard']
-        self.assertEqual(courtyard['image'], '/sample/courtyard')
-        self.assertEqual(courtyard['result'], self.a.get('/sample/courtyard/scene.json').json())
-        self.assertEqual([o['name'] for o in courtyard['result']['objects']],
-                         ['Osmanthus tree', 'Worn basketball'])
-        self.assertEqual(courtyard['result']['environment'], 'environment.spz')
-        self.assertEqual(len(courtyard['result']['worldToCapture']), 4)
+        item, = [m for m in memories if m['title'] == 'The osmanthus courtyard']
+        self.assertEqual(item['kind'], 'worlds')
+        self.assertEqual(item['photo'], '1fd7153d7f362de0c36519d2f2fe7d26')
+        self.assertEqual(item['id'], '1b16ebc2fc536fd9821819c6')
+        self.assertEqual(item['image'], f"/file/{item['photo']}/photo.png")
+        self.assertEqual(self.a.get(item['image']).content, self.b.get('/sample/courtyard').content)
+        self.assertEqual(item['description'], item['result']['description'])
+        self.assertEqual(item['created'], item['result']['created'])
+        self.assertEqual(item['result'], self.b.get('/sample/courtyard/scene.json').json())
+        self.assertFalse(list(Path(self.temp.name).rglob('project.json')))
+
+    def test_native_world_files_and_legacy_browser_requests(self):
+        item, = [m for m in self.a.get('/api/studio/memories').json() if m['kind'] == 'worlds']
+        pid, wid = item['photo'], item['id']
+        prefix = f'/api/studio/files/{pid}/worlds/{wid}/'
+        legacy = '/api/studio/files/undefined/worlds/courtyard/'
+        self.assertEqual(self.b.get(f'/api/studio/photos/{pid}/worlds/{wid}').json(),
+                         {'state': 'ready', 'result': item['result']})
+        for url in (prefix, legacy):
+            self.assertEqual(self.b.get(url + 'scene.json').json(), item['result'])
+            for name in ['environment.spz', 'object-0.glb', 'object-1.glb']:
+                r = self.b.get(url + name, headers={'Range': 'bytes=0-3'})
+                self.assertEqual(r.status_code, 206)
+                self.assertIn('private', r.headers['cache-control'])
+                self.assertTrue(r.content.startswith(b'glTF' if name.endswith('.glb') else b'\x1f\x8b'))
+            for name in ['.env', 'project.json', 'request.json', 'source.png', 'status.json', 'object-2.glb']:
+                self.assertEqual(self.a.get(url + name).status_code, 404)
+        self.assertEqual(self.a.get(f'/api/studio/files/undefined/worlds/{wid}/scene.json').status_code, 404)
         self.assertFalse(list(Path(self.temp.name).rglob('project.json')))
         self.assertFalse(any(k['configured'] for k in self.a.get('/api/studio/keys').json().values()))
-        self.assertEqual(self.a.get('/sample').status_code, 200)
 
-    def test_courtyard_public_files_and_private_edits(self):
-        data = self.a.post('/api/studio/presets/courtyard').json()
-        pid = data['project']['id']
-        prefix = '/sample/courtyard/'
-        scene = self.b.get(prefix + 'scene.json').json()
-        self.assertEqual([o['asset'] for o in scene['objects']], [j['id'] for j in data['jobs']])
-        for name in ['environment.spz', 'object-0.glb', 'object-1.glb']:
-            r = self.b.get(prefix + name, headers={'Range': 'bytes=0-3'})
-            self.assertEqual(r.status_code, 206)
-            self.assertTrue(r.content.startswith(b'glTF' if name.endswith('.glb') else b'\x1f\x8b'))
-        for name in ['.env', 'project.json', 'request.json', 'source.png', 'status.json', 'object-2.glb']:
-            self.assertEqual(self.a.get(prefix + name).status_code, 404)
-        self.assertEqual(self.b.get('/api/photos/' + pid).status_code, 404)
+    def test_opening_a_saved_memory_keeps_edits_private(self):
+        item, = [m for m in self.a.get('/api/studio/memories').json() if m['kind'] == 'worlds']
+        pid = item['photo']
+        project = self.a.get('/api/photos/' + pid).json()
+        self.assertEqual(self.a.get('/api/photos/' + pid).headers['cache-control'], 'no-store')
+        self.assertEqual([c['name'] for c in project['candidates']], ['Osmanthus tree', 'Worn basketball'])
+        for obj in item['result']['objects']:
+            aid = obj['asset']
+            job = self.a.get(f'/api/studio/photos/{pid}/assets/{aid}').json()
+            self.assertEqual(job['state'], 'ready')
+            self.assertEqual(job['result']['name'], obj['name'])
+            url = f'/api/studio/files/{pid}/assets/{aid}/object.glb'
+            self.assertEqual(self.a.get(url, headers={'Range': 'bytes=0-3'}).content, b'glTF')
         new = {'name': 'Test edit', 'description': 'Basketball', 'box': [976, 638, 80, 68]}
         self.assertEqual(self.a.put('/api/studio/photos/' + pid + '/objects/1', json=new).status_code, 200)
         for visitor, expected in ((self.a, 'Test edit'), (self.b, 'Worn basketball')):
+            self.assertEqual(visitor.get('/api/photos/' + pid).json()['candidates'][1]['name'], expected)
             imported = visitor.post('/api/studio/presets/courtyard').json()
             self.assertEqual(imported['project']['candidates'][1]['name'], expected)
-            self.assertTrue(all(j['state'] == 'ready' for j in imported['jobs']))
-            self.assertEqual(len([m for m in visitor.get('/api/studio/memories').json() if m['id']=='courtyard']), 1)
+            self.assertEqual([m for m in visitor.get('/api/studio/memories').json() if m['kind']=='worlds'], [item])
 
     def test_courtyard_archive_contains_only_the_world(self):
         import preset_library

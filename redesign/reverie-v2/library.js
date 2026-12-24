@@ -43,6 +43,7 @@ function selectMemory(index){
     button.style.pointerEvents=Math.abs(delta)>2?'none':'auto';button.classList.toggle('active',delta===0);button.setAttribute('aria-pressed',delta===0?'true':'false');
   });
   $('memoryPhoto').src=item.image;$('memoryPhoto').alt=item.title;$('memoryPhoto').hidden=false;
+  $('memoryDescription').scrollTop=0;
   $('memoryTitle').textContent=item.title;$('memoryDescription').textContent=item.kind==='marble'&&item.description.length>240?item.description.slice(0,240).trim()+'…':item.description;$('memoryDate').textContent=date(item.created);
   let source=$('memorySource');if(!source){source=document.createElement('a');source.id='memorySource';source.className='memory-source text-button';source.target='_blank';source.rel='noreferrer';$('memoryDescription').after(source);}source.hidden=item.kind!=='marble';source.textContent=`By ${item.author||''} · Marble`;source.href=item.source||'#';
   $('memoryFocus').style.animation='none';void $('memoryFocus').offsetWidth;$('memoryFocus').style.animation='';
@@ -90,7 +91,6 @@ export function openDownload(item){if(!item){toast('Finish creating your world f
 function saveLink(url,name){const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();}
 async function downloadOriginal(){
   if(!selectedDownload)return;const item=selectedDownload;
-  if(item.kind==='preset'){saveLink('/sample/courtyard/scene.zip','Osmanthus-Courtyard.zip');return;}
   if(item.kind==='marble'){saveLink(`/api/studio/imports/marble/${item.world_id||item.id}/world.zip`,'Marble-World.zip');return;}
   const prefix=item.kind==='legacy'?`/file/${item.photo}/${item.world_id||item.id}/`:`/api/studio/files/${item.photo}/worlds/${item.world_id||item.id}/`;
   saveLink(prefix+'scene.zip','Reverie-World.zip');
@@ -99,8 +99,7 @@ async function downloadUnity(){
   if(!selectedDownload)return;const item=selectedDownload,button=$('downloadUnity');button.disabled=true;$('downloadStatus').textContent='Preparing meshes, materials and your world…';
   try{
     let url;
-    if(item.kind==='preset'){url='/sample/courtyard/unity.zip';}
-    else if(item.kind==='marble'){url=(await api(`/api/studio/imports/marble/${item.world_id||item.id}/unity`,post({}))).url;}
+    if(item.kind==='marble'){url=(await api(`/api/studio/imports/marble/${item.world_id||item.id}/unity`,post({}))).url;}
     else if(item.kind==='legacy'){url=(await api(`/api/studio/legacy/${item.photo}/${item.world_id||item.id}/unity`,post({}))).url;}
     else{url=(await api(`/api/studio/photos/${item.photo}/worlds/${item.world_id||item.id}/unity`,post({}))).url;}
     saveLink(url,'Reverie-Unity-Project.zip');$('downloadStatus').textContent='Extract the ZIP. In Unity Hub, choose Add project from disk and select the ReverieWorld folder.';

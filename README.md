@@ -8,7 +8,7 @@ Turn a photograph into an editable 3D scene. Explore the original courtyard phot
 
 ## Try it without an API key
 
-Open [Osmanthus Courtyard](https://reverie-demo.onrender.com/?preset=courtyard) from the home page or [Memories](https://reverie-demo.onrender.com/#memories). The photograph appears while the saved 3D world loads. Drag to explore, or choose **Edit objects** to inspect the tree and basketball separately. Viewing this example requires no API key or new generation.
+Open [Memories](https://reverie-demo.onrender.com/#memories) and select **The osmanthus courtyard**. The original photo appears while its saved world loads. Drag to explore or choose **Open in workbench** to inspect the tree and basketball. Viewing a saved memory requires no API key.
 
 ## How it works
 

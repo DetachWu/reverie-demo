@@ -219,7 +219,6 @@ export async function showCompletedWorld(item){
   if(item.kind==='marble')$('editWorld').hidden=true;
   const host=$('worldViewer');
   $('worldHint').hidden=true;
-  $('worldLoading').lastElementChild.textContent=item.kind==='preset'?'Opening 3D scene · 85 MB':'Opening your world';
   $('worldLoading').hidden=false;$('sourcePhoto').hidden=false;host.style.visibility='hidden';
   try{
     const viewer=await attachViewer('world',host,()=>openWorld(host,item));
@@ -230,20 +229,6 @@ export async function showCompletedWorld(item){
 }
 
 export async function editWorld(){
-  // Opening a saved world is read-only. Create a visitor workspace only for edits.
-  if(state.world?.kind==='preset'&&!state.project){
-    const item=state.world;
-    $('editWorld').disabled=true;
-    try{
-      const {project,jobs}=await api('/api/studio/presets/courtyard',post({}));
-      if(state.world!==item)return;
-      const selected=new Set(jobs.map(job=>job.candidate));
-      state.project=project;state.jobs=jobs;
-      state.candidates=project.candidates.map(c=>({...c,selected:selected.has(c.id)}));
-      rememberSavedAssets();
-    }catch(e){toast(e.message);return;}
-    finally{$('editWorld').disabled=false;}
-  }
   if(state.world?.kind==='legacy'){
     const item=state.world;
     try{

@@ -79,7 +79,8 @@ def install_sessions(app):
                 local = request.url.hostname in ('localhost', '127.0.0.1', 'testserver')
                 response.set_cookie(COOKIE, token, httponly=True, secure=not local,
                                     samesite='strict', max_age=TTL, path='/')
-            response.headers['Cache-Control'] = 'no-store'
+            # Only bundled, read-only media set their own browser cache policy.
+            response.headers.setdefault('Cache-Control', 'no-store')
         else:
             response = await call_next(request)
         response.headers['X-Content-Type-Options'] = 'nosniff'

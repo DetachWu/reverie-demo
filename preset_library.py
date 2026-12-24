@@ -9,17 +9,10 @@ from fastapi import HTTPException
 from provider import read_json
 
 COURTYARD = Path(__file__).resolve().parent / 'presets' / 'courtyard'
+COURTYARD_PHOTO = read_json(COURTYARD / 'project.json')['id']
+COURTYARD_WORLD = read_json(COURTYARD / 'preset.json')['world']
 _archive_lock = threading.Lock()
-
-
-def courtyard_memory():
-    scene = read_json(COURTYARD / 'scene.json')
-    return {
-        'id': 'courtyard', 'kind': 'preset', 'title': scene['title'],
-        'description': 'A worn basketball rests in the shade of a flowering osmanthus tree.', 'created': scene['created'],
-        'image': '/sample/courtyard', 'result': scene,
-        'author': 'Reverie',
-    }
+_import_lock = threading.Lock()
 
 
 def scene_files():
@@ -61,6 +54,11 @@ def courtyard_file(name):
 
 
 def import_courtyard(projects: Path):
+    with _import_lock:
+        return _import_courtyard(projects)
+
+
+def _import_courtyard(projects: Path):
     source = COURTYARD
     if not (source / 'preset.json').is_file():
         raise HTTPException(503, 'The courtyard assets are still being prepared. Please try again shortly.')
@@ -73,7 +71,7 @@ def import_courtyard(projects: Path):
     destination = projects / project['id']
     destination.mkdir(parents=True, exist_ok=True)
     # Never replace edits or generated worlds when this shortcut is used again.
-    for name in ['photo.png', 'source.png', 'mask-0.png', 'mask-1.png', 'project.json']:
+    for name in ['photo.png', 'source.png', 'mask-0.png', 'mask-1.png']:
         if not (destination / name).exists():
             shutil.copy2(source / name, destination / name)
     jobs = []
@@ -92,6 +90,11 @@ def import_courtyard(projects: Path):
                 shutil.copy2(assets / aid / name, target / name)
         result = read_json(target / 'result.json')
         jobs.append({'id': aid, 'candidate': result['candidate'], 'state': 'ready', 'result': result})
+    # Publish the project marker only after both object records are complete.
+    if not (destination / 'project.json').is_file():
+        temporary = destination / 'project.json.tmp'
+        shutil.copy2(source / 'project.json', temporary)
+        temporary.replace(destination / 'project.json')
     return {'project': read_json(destination / 'project.json'), 'jobs': jobs, 'title': preset['title'], 'step': 3}
 
 

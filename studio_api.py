@@ -25,6 +25,7 @@ from starlette.concurrency import run_in_threadpool
 
 from cloud_io import ProviderError, setting
 from provider import read_json, store
+from preset_library import COURTYARD, COURTYARD_PHOTO, COURTYARD_WORLD, courtyard_file, import_courtyard
 from vision import ROOT, repair
 
 pool = ThreadPoolExecutor(max_workers=2, thread_name_prefix="reverie")
@@ -246,12 +247,17 @@ def world_worker(job, folder, assets, data):
             active.discard(job)
 
 
+def world_record(photo, world, result):
+    return {"id": world, "photo": photo, "title": result["title"],
+            "description": result["description"], "created": result.get("created", ""),
+            "image": f"/file/{photo}/photo.png", "kind": "worlds", "result": result}
+
+
 def make_router(project, analyze):
     router = APIRouter(prefix="/api/studio")
 
     @router.post("/presets/courtyard")
     def courtyard_preset():
-        from preset_library import import_courtyard
         with mutex:
             return import_courtyard(workspace() / 'projects')
 
@@ -390,6 +396,8 @@ def make_router(project, analyze):
         payload = data.model_dump()
         payload["assets"] = sorted(payload["assets"])
         wid = hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()[:24]
+        if (pid, wid) == (COURTYARD_PHOTO, COURTYARD_WORLD):
+            return {"id": wid, **world_status(pid, wid)}
         job = folder / "studio" / "worlds" / wid
         job.mkdir(parents=True, exist_ok=True)
         store(job / "request.json", payload)
@@ -398,10 +406,15 @@ def make_router(project, analyze):
 
     @router.get("/photos/{pid}/worlds/{wid}")
     def world_status(pid: str, wid: str):
+        if (pid, wid) == (COURTYARD_PHOTO, COURTYARD_WORLD):
+            return {"state": "ready", "result": read_json(COURTYARD / "scene.json")}
         return job_status(job_path(project(pid), "worlds", wid))
 
     @router.post("/photos/{pid}/worlds/{wid}/unity")
     def world_unity(pid: str, wid: str):
+        if (pid, wid) == (COURTYARD_PHOTO, COURTYARD_WORLD):
+            courtyard_file("unity.zip")
+            return {"url": f"/api/studio/files/{pid}/worlds/{wid}/unity.zip"}
         job = job_path(project(pid), "worlds", wid)
         if not (job / "result.json").exists() or not (job / "environment.spz").exists():
             raise HTTPException(404)
@@ -412,6 +425,10 @@ def make_router(project, analyze):
 
     @router.get("/files/{pid}/{kind}/{aid}/{name}")
     def file(pid: str, kind: Literal["assets", "worlds"], aid: str, name: str):
+        # Older open tabs used a missing photo id. Only serve the same public files to them.
+        if kind == "worlds" and (pid, aid) in ((COURTYARD_PHOTO, COURTYARD_WORLD), ("undefined", "courtyard")):
+            return FileResponse(courtyard_file(name), filename=name if name.endswith(".zip") else None,
+                                headers={"Cache-Control": "private, max-age=86400"})
         job = job_path(project(pid), kind, aid)
         if not re.fullmatch(r"(?:object(?:-\d+)?\.glb|reference\.png|preview\.jpg|environment\.spz|scene\.(?:zip|json)|unity\.zip)", name) or not (job / name).is_file():
             raise HTTPException(404)
@@ -444,16 +461,14 @@ def make_router(project, analyze):
 
     @router.get("/memories")
     def memories():
-        from preset_library import courtyard_memory
-        items, legacy = [courtyard_memory()], {}
+        saved = world_record(COURTYARD_PHOTO, COURTYARD_WORLD, read_json(COURTYARD / "scene.json"))
+        items, legacy = [saved], {}
         for folder in (workspace() / "projects").iterdir():
             if not folder.is_dir() or not (folder / "project.json").exists():
                 continue
             for file in folder.glob("studio/worlds/*/result.json"):
-                result = read_json(file)
-                items.append({"id": file.parent.name, "photo": folder.name, "title": result["title"],
-                              "description": result["description"], "created": result.get("created", ""),
-                              "image": f"/file/{folder.name}/photo.png", "kind": "worlds", "result": result})
+                if (folder.name, file.parent.name) != (saved["photo"], saved["id"]):
+                    items.append(world_record(folder.name, file.parent.name, read_json(file)))
             for file in folder.glob("*/result.json"):
                 result = read_json(file)
                 if result.get("mode") not in ("premium", "atlas_cube") or not (file.parent / "environment.spz").exists():

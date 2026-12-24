@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from starlette.responses import JSONResponse
@@ -21,6 +21,7 @@ from reconstruct import build
 from vision import ROOT, bbox, detect, manual_mask, read_rgb
 
 from public_sessions import install_sessions, workspace
+from preset_library import COURTYARD, COURTYARD_PHOTO, courtyard_file, import_courtyard
 
 app=FastAPI(docs_url=None,redoc_url=None,openapi_url=None)
 install_sessions(app)
@@ -47,6 +48,9 @@ read=read_json
 
 
 def project(pid):
+    if pid == COURTYARD_PHOTO and not (data_dir()/pid/"project.json").is_file():
+        # Opening a saved memory in the editor gets a private, editable copy.
+        import_courtyard(data_dir())
     if not re.fullmatch("[a-f0-9]{32}",pid) or not (data_dir()/pid/"project.json").is_file():
         raise HTTPException(404,"照片项目不存在。")
     return data_dir()/pid
@@ -266,6 +270,8 @@ def artifact(pid:str,jid:str,name:str):
 
 @app.get("/file/{pid}/{name}")
 def source(pid:str,name:str):
+    if pid == COURTYARD_PHOTO and name == "photo.png":
+        return FileResponse(COURTYARD / "photo.png", headers={"Cache-Control": "private, max-age=86400"})
     if name!="photo.png" and not re.fullmatch(r"mask-\d+\.png",name):
         raise HTTPException(404)
     path=project(pid)/name
@@ -291,21 +297,21 @@ def sample():
 
 @app.get("/sample/courtyard")
 def courtyard_sample():
-    # Use the same bundled photograph that the demo already imports for guests.
-    return FileResponse(ROOT / "presets/courtyard/photo.png")
+    return FileResponse(COURTYARD / "photo.png")
 
 
 @app.get("/sample/courtyard/{name}")
 def courtyard_download(name: str):
-    from preset_library import courtyard_file
     path = courtyard_file(name)
     return FileResponse(path, filename=name if name.endswith(".zip") else None,
                         headers={"Cache-Control": "public, max-age=86400"})
 
 
 @app.get("/")
-def home():
-    return FileResponse(ROOT/"redesign/reverie-v2/index.html")
+def home(preset: str = ""):
+    if preset == "courtyard":
+        return RedirectResponse("/#memories", status_code=302)
+    return FileResponse(ROOT/"redesign/reverie-v2/index.html", headers={"Cache-Control": "no-cache"})
 
 
 @app.get("/classic")
@@ -319,7 +325,10 @@ app.include_router(make_router(project, analyze))
 def health():
     return {"status":"ok","mode":"visitor-keys"}
 
-app.mount("/reverie", StaticFiles(directory=ROOT/"redesign/reverie-v2"))
+# A versioned module path keeps the page and its relative imports in sync.
+studio_files = StaticFiles(directory=ROOT/"redesign/reverie-v2")
+app.mount("/reverie/v3", studio_files)
+app.mount("/reverie", studio_files)
 
 
 app.mount("/static",StaticFiles(directory=ROOT/"static"))

@@ -86,7 +86,8 @@ export async function openWorld(host,item){
   const v=baseViewer(host,'#111116');
   try{
     const info=item.result;
-    const prefix=item.kind==='preset'?'/sample/courtyard/':item.kind==='legacy'?`/file/${item.photo}/${item.world_id||item.id}/`:`/api/studio/files/${item.photo}/worlds/${item.world_id||item.id}/`;
+    if(!item.photo||!(item.world_id||item.id))throw Error('This memory is missing its photo or world record.');
+    const prefix=item.kind==='legacy'?`/file/${item.photo}/${item.world_id||item.id}/`:`/api/studio/files/${item.photo}/worlds/${item.world_id||item.id}/`;
     const {SparkRenderer,SplatMesh}=await import('/spark/spark.module.min.js');
     const spark=new SparkRenderer({renderer:v.renderer,onDirty:v.draw});
     const splats=new SplatMesh({url:prefix+'environment.spz'});
