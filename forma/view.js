@@ -75,8 +75,10 @@ export async function initView(container,handlers){
    fragmentShader:`varying vec2 p;uniform float uAlpha;
    void main(){vec2 v=p*2.;vec2 f=abs(fract(v-.5)-.5)/fwidth(v);
    float lines=1.-min(min(f.x,f.y),1.);float fade=1.-smoothstep(3.7,11.,length(p));
-   float dist=length(max(abs(p)-vec2(2.73,2.11),0.));float sh=.83*exp(-3.*dist);
-   gl_FragColor=vec4(vec3(.167*lines*(1.-sh)),max(lines*.12*fade*uAlpha,sh));
+   float dist=length(max(abs(p)-vec2(2.73,2.11),0.));float sh=.36*exp(-4.5*dist);
+   float lineAlpha=lines*.095*fade*uAlpha;
+   vec3 ink=mix(vec3(.118,.089,.061),vec3(.03,.017,.008),smoothstep(0.,.08,sh));
+   gl_FragColor=vec4(ink,max(lineAlpha,sh));
    }`
  }))
  grid.rotation.x=-Math.PI/2;grid.position.y=-.238;scene.add(grid)
@@ -113,7 +115,9 @@ export async function initView(container,handlers){
   const ratio=Math.min(1.65,devicePixelRatio,Math.sqrt(2650000/(w*h)))
   renderer.setPixelRatio(ratio);renderer.setSize(w,h,false)
   targetRT.setSize(el.width,el.height);mask.setSize(el.width,el.height);uniforms.texel.value.set(1/el.width,1/el.height)
-  const width=Math.max(8.94,8.4*w/h)
+  // Fit the room inside the mobile layout while keeping the grid edge-to-edge.
+  const roomScale=Number(getComputedStyle(container).getPropertyValue('--room-scale'))||1
+  const width=Math.max(8.94,8.4*w/h)/roomScale
   cam.left=-width*.5;cam.right=width*.5;cam.top=width*.5*h/w;cam.bottom=-cam.top;cam.updateProjectionMatrix();draw()
  }
  function axes(){
