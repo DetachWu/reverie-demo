@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Forma 3D · Reverie</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ff984f' d='M2 8L16 1L30 8L16 15ZM2 11L14 17V31L2 24ZM18 17L30 11V18L18 24Z'/%3E%3C/svg%3E">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<main>
+<section id="viewport">
+ <div id="loading"><div class="spinner"></div><span>正在布置房间…</span></div>
+ <header>
+  <a id="back" href="/#workbench" aria-label="返回 Reverie" title="返回 Reverie"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg><span>Reverie</span></a>
+  <div class="brand"><svg width="25" height="27" viewBox="0 0 32 32" fill="#ff9854"><path d="M1 8 16 .5 31 8 16 15.5Z"/><path d="M1 11 14.5 17.8V32L1 25Z" fill="#ea6a32"/><path d="M17.5 17.8 31 11V18L17.5 24.8Z"/></svg>Forma</div>
+  <i class="split"></i>
+  <button id="project" title="项目菜单"><span id="projectName">午后客厅</span><i data-i="ChevronDown"></i></button>
+  <span id="saved" title="已保存到此浏览器"><i data-i="CloudCheck"></i></span>
+  <div class="grow"></div>
+  <div class="seg minimal" id="undoBar">
+   <button title="撤销  Ctrl + Z" id="undo"><i data-i="Undo2"></i></button>
+   <button title="重做  Ctrl + Shift + Z" id="redo"><i data-i="Redo2"></i></button>
+  </div>
+  <button class="minimal" title="模型与设置" id="settings"><i data-i="Settings2"></i></button>
+  <button class="minimal" title="导出" id="download"><i data-i="Download"></i><span>导出</span></button>
+  <button class="minimal" id="panel" title="显示或隐藏右栏  Tab"><i data-i="PanelRight"></i></button>
+ </header>
+ <svg id="axes" viewBox="0 0 84 84" aria-label="视角导航" role="group"></svg>
+ <div id="viewTools">
+   <button id="home" title="还原视角  H"><i data-i="Scan"></i></button>
+   <button id="top" title="俯视"><i data-i="Layers"></i></button>
+   <button id="grid" title="显示或隐藏网格"><i data-i="Grid2X2"></i></button>
+ </div>
+ <nav id="tools" aria-label="三维工具">
+  <button class="active" data-tool="pick" title="选择 / 环绕  Q"><i data-i="MousePointer2"></i></button>
+  <button data-tool="translate" title="移动  W"><i data-i="Move"></i></button>
+  <button data-tool="rotate" title="旋转  E"><i data-i="Rotate3d"></i></button>
+  <button data-tool="scale" title="缩放  R"><i data-i="Scaling"></i></button>
+  <i class="split"></i>
+  <button data-tool="pan" title="平移视图  G"><i data-i="Hand"></i></button>
+  <button id="focus" title="聚焦所选  F"><i data-i="Focus"></i></button>
+  <i class="split"></i>
+  <button id="add" title="添加资产  A"><i data-i="Plus"></i></button>
+ </nav>
+ <button id="help" title="快捷键和操作指南"><i data-i="CircleHelp"></i></button>
+ <div id="toast" role="status" hidden></div>
+</section>
+<aside>
+ <section id="scenePanel">
+   <div class="bar major"><i data-i="Layers"></i><strong>场景层级</strong><span id="count"></span><div class="grow"></div>
+    <button id="search" title="搜索物件"><i data-i="Search"></i></button>
+    <button id="treeAdd" title="添加资产"><i data-i="Plus"></i></button>
+   </div>
+   <div id="filter" hidden><input placeholder="按名称搜索物件" id="query"><button id="cancelSearch"><i data-i="X"></i></button></div>
+   <div class="scroller" id="tree" role="tree"></div>
+ </section>
+ <section id="inspector"></section>
+ <section id="historyPanel">
+  <button id="historyHead" class="bar"><i data-i="History"></i><strong>编辑历史</strong><span id="histCount"></span><span class="grow"></span><i data-i="ChevronDown"></i></button>
+  <div id="history" class="scroller"></div>
+ </section>
+ <div id="composeWrap">
+  <section id="response" hidden aria-live="polite"></section>
+  <form id="composer">
+   <textarea id="prompt" rows="2" maxlength="1800" placeholder="描述你想对场景做的修改…" aria-label="输入自然语言编辑指令"></textarea>
+   <div class="row">
+    <button type="button" id="engineBtn" title="模型与设置"><i data-i="Sparkles"></i><span id="modelLabel">编辑助手</span><i data-i="ChevronDown"></i></button>
+    <div class="grow"></div><button type="button" id="mic" title="语音输入"><i data-i="Mic"></i></button>
+    <button id="send" title="发送指令  Enter"><i data-i="ArrowUp"></i></button>
+   </div>
+  </form>
+ </div>
+</aside>
+</main>
+<div id="popup" hidden></div>
+<dialog id="modal"></dialog>
+<input id="fileOpen" type="file" accept=".json,.forma" hidden>
+<script type="module" src="app.js"></script>
+</body></html>

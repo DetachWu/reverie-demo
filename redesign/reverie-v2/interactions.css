@@ -13,7 +13,17 @@
 .flow-dialog .flow-content{min-height:0;overflow:auto}
 .flow-dialog .asset-grid:has(>.asset-card:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
 .main-actions{flex-wrap:wrap}
+.topbar .forma-link{display:inline-flex;align-items:center;white-space:nowrap}
+@media(min-width:541px) and (max-width:650px){
+  .topbar nav{gap:8px}
+  .topbar .nav-item{padding:0}
+}
+@media(max-width:420px),(min-width:541px) and (max-width:580px){
+  .forma-link span{display:none}
+}
 @media(max-width:540px){
+  .topbar nav{gap:4px}
+  .topbar .nav-item{padding:0}
   .hero-heading p{text-wrap:balance}
   .topbar .nav-item{white-space:nowrap}
   .main-actions button{padding:0 14px;font-size:14px}
@@ -21,7 +31,6 @@
   .flow-dialog .preset-steps{gap:6px;font-size:11px;margin-bottom:16px}
 }
 @media(max-width:370px){
-  .topbar nav{gap:4px}
-  .topbar .nav-item{font-size:13px}
+  .topbar .nav-item{font-size:clamp(11px,3.5vw,13px)}
 }
 .preset-steps{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 28px;font-size:12px;color:#8b795e}.preset-steps strong{color:#66502c;font-weight:500}.asset-download{display:inline-block;margin:0 17px 17px;font-size:12px;color:#785f39}.asset-download:focus-visible{outline:2px solid #806541;outline-offset:4px}

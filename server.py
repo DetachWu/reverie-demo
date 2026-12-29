@@ -320,7 +320,11 @@ def classic():
 
 
 from studio_api import make_router
+from forma_api import router as forma_router
 app.include_router(make_router(project, analyze))
+app.include_router(forma_router)
+app.mount("/forma", StaticFiles(directory=ROOT/"forma", html=True), name="forma")
+
 @app.get("/health")
 def health():
     return {"status":"ok","mode":"visitor-keys"}
